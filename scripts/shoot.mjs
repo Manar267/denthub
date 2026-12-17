@@ -74,6 +74,9 @@ async function newPage() {
 }
 
 async function login(page, account) {
+  const cdp = await page.createCDPSession();
+  await cdp.send('Network.clearBrowserCookies');
+  await cdp.detach();
   await page.goto(`${BASE}/login`, { waitUntil: 'networkidle2' });
   await page.type('#email', account.email);
   await page.type('#password', account.password);
