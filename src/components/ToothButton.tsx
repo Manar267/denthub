@@ -8,9 +8,9 @@ type Variant = 'solid' | 'soft' | 'success';
 type Size = 'sm' | 'md' | 'lg';
 
 const SIZES: Record<Size, { w: number; h: number; text: string }> = {
-  sm: { w: 132, h: 94, text: 'text-[12.5px]' },
-  md: { w: 172, h: 122, text: 'text-[14px]' },
-  lg: { w: 214, h: 152, text: 'text-[15.5px]' }
+  sm: { w: 146, h: 104, text: 'text-[12px]' },
+  md: { w: 188, h: 134, text: 'text-[13px]' },
+  lg: { w: 232, h: 164, text: 'text-[14px]' }
 };
 
 const PARTICLE_OFFSETS: [number, number, number][] = [
@@ -85,14 +85,14 @@ export default function ToothButton({
         />
       </svg>
       <span
-        className={`relative z-10 flex h-full w-full items-center justify-center px-6 pb-[16%] text-center font-semibold leading-tight ${dims.text} ${labelColor}`}
+        className={`relative z-10 flex h-full w-full items-center justify-center px-[18%] pb-[24%] text-center font-semibold leading-[1.15] ${dims.text} ${labelColor}`}
       >
         {children}
       </span>
     </>
   );
 
-  const shellClass = `group relative block outline-none transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-action/25 ${
+  const shellClass = `tooth-cta group relative block outline-none transition-all duration-300 focus-visible:ring-4 focus-visible:ring-action/25 ${
     popping ? 'animate-pop' : ''
   } ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`;
 

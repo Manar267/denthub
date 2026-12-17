@@ -5,6 +5,7 @@ import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
 import { Avatar } from '@/components/ui';
 import { fmtDate, fmtTime } from '@/lib/format';
+import Tooth3DLazy from '@/components/Tooth3DLazy';
 
 export const dynamic = 'force-dynamic';
 
@@ -131,57 +132,52 @@ export default async function LandingPage() {
 
         <div className="relative">
           <div className="absolute -left-6 -top-6 hidden h-24 w-24 rounded-full bg-chip/60 blur-2xl lg:block" />
-          <div className="relative rounded-xl3 bg-tint p-6 shadow-soft">
-            <div className="flex items-center justify-between">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">Next clinic slot</p>
-              <span className="chip bg-white/80">{upcoming[0]?.section.code ?? 'CONS'}</span>
-            </div>
-            <p className="mt-4 text-[34px] font-bold leading-none tracking-[-0.03em] text-ink">
-              {upcoming[0] ? fmtTime(upcoming[0].startsAt) : '09:00 AM'}
-            </p>
-            <p className="mt-2 text-[14px] font-semibold text-ink/70">
-              {upcoming[0] ? fmtDate(upcoming[0].startsAt) : 'Today'} · {upcoming[0]?.section.name ?? 'Conservative Dentistry'}
-            </p>
 
-            <div className="mt-6 space-y-2.5">
+          <div className="relative overflow-hidden rounded-xl3 bg-tint px-6 pb-5 pt-5 shadow-soft">
+            <div className="flex items-center justify-between">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">
+                Your tooth, in the clinic
+              </p>
+              <span className="chip bg-white/80">live 3D</span>
+            </div>
+            <Tooth3DLazy height={318} />
+            <p className="text-center text-[11px] font-medium text-ink/45">
+              Move your cursor over the tooth, it tilts with you.
+            </p>
+          </div>
+
+          <div className="relative mt-4 rounded-xl2 border border-line bg-white p-4 shadow-soft">
+            <div className="mb-3 flex items-center justify-between">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/40">Next open slots</p>
+              <span className="text-[11px] font-semibold text-action">this week</span>
+            </div>
+            <div className="space-y-2">
               {upcoming.slice(0, 3).map((slot) => (
-                <div key={slot.id} className="flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-softer">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint text-action">
-                    <Icon name="clock" size={15} />
+                <div key={slot.id} className="flex items-center gap-3 rounded-xl bg-tint/50 px-3 py-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-action shadow-softer">
+                    <Icon name="clock" size={14} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-semibold text-ink">{slot.section.name}</p>
-                    <p className="text-[11.5px] text-ink/50">
-                      {fmtDate(slot.startsAt)} · {fmtTime(slot.startsAt)} · {slot.room}
+                    <p className="truncate text-[12.5px] font-semibold text-ink">
+                      {slot.section.code} · {slot.section.name}
+                    </p>
+                    <p className="text-[11px] text-ink/45">
+                      {fmtDate(slot.startsAt)} · {fmtTime(slot.startsAt)}
                     </p>
                   </div>
-                  <span className="rounded-full bg-successBg px-2.5 py-1 text-[10.5px] font-bold text-successInk">Open</span>
+                  <span className="rounded-full bg-successBg px-2 py-0.5 text-[10px] font-bold text-successInk">open</span>
                 </div>
               ))}
             </div>
-
-            <div className="mt-5 flex items-center justify-between rounded-2xl bg-white/70 px-4 py-3">
-              <span className="text-[12px] font-semibold text-ink/60">Treatment progress</span>
-              <span className="text-[12px] font-bold text-actionDeep">3 of 5 sessions</span>
-            </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/70">
-              <div className="h-full w-3/5 rounded-full bg-action" />
-            </div>
           </div>
 
-          <div className="absolute -bottom-9 -left-8 hidden w-[210px] rotate-[-3deg] rounded-2xl bg-white p-4 shadow-pop sm:block">
+          <div className="absolute -bottom-6 right-3 hidden rotate-[3deg] rounded-2xl bg-white px-4 py-2.5 shadow-pop sm:block">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-successBg text-successInk">
-                <Icon name="check" size={13} />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-successBg text-successInk">
+                <Icon name="check" size={11} />
               </span>
-              <p className="text-[12px] font-bold text-ink">Session 3 completed</p>
+              <p className="text-[11.5px] font-bold text-ink">Session 3 completed</p>
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-ink/55">Scaling · lower right quadrant</p>
-          </div>
-
-          <div className="absolute -right-4 -top-7 hidden rotate-[4deg] rounded-2xl bg-white px-4 py-2.5 shadow-pop sm:block">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Identity</p>
-            <p className="text-[12.5px] font-bold text-successInk">Verified patient</p>
           </div>
         </div>
       </section>

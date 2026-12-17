@@ -130,3 +130,61 @@ h4 {
     @apply font-semibold text-action hover:text-actionDeep;
   }
 }
+
+/* ---------- animated tooth field ---------- */
+@keyframes toothDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-24px, 24px, 0) rotate(-11deg);
+  }
+}
+.tooth-drift-c {
+  animation-name: toothDriftC;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.tooth-parallax {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.tooth-field-paused .tooth-drift-a,
+.tooth-field-paused .tooth-drift-b,
+.tooth-field-paused .tooth-drift-c {
+  animation-play-state: paused;
+}
+.tooth-field-static .tooth-parallax {
+  transform: none !important;
+  transition: none !important;
+}
+.tooth-field-static .tooth-drift-a,
+.tooth-field-static .tooth-drift-b,
+.tooth-field-static .tooth-drift-c {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tooth-parallax {
+    transform: none !important;
+    transition: none !important;
+  }
+  .tooth-drift-a,
+  .tooth-drift-b,
+  .tooth-drift-c {
+    animation: none !important;
+  }
+}
+
+/* ---------- tooth button glow ---------- */
+.tooth-cta:hover svg,
+.tooth-cta:focus-visible svg {
+  filter: drop-shadow(0 18px 30px rgba(46, 123, 214, 0.42));
+}
+.tooth-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+.tooth-cta:active {
+  transform: translateY(0) scale(0.98);
+}

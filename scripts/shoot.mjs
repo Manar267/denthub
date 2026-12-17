@@ -11,6 +11,8 @@ import { PrismaClient } from '@prisma/client';
 const BASE = process.env.BASE_URL || 'http://localhost:3000';
 const OUT = process.env.SHOT_DIR || '/downloads/denthub-shots';
 const filter = process.argv[2] || '';
+const FROM = Number(process.env.FROM || 1);
+const TO = Number(process.env.TO || 99);
 
 mkdirSync(OUT, { recursive: true });
 
@@ -61,7 +63,16 @@ const PAGES = [
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/google-chrome',
   headless: 'new',
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none', '--force-color-profile=srgb']
+  args: [
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--font-render-hinting=none',
+    '--force-color-profile=srgb',
+    '--enable-unsafe-swiftshader',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-webgl'
+  ]
 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -104,6 +115,8 @@ async function pageFor(role) {
 let failures = 0;
 for (const item of PAGES) {
   if (filter && !item.name.includes(filter)) continue;
+  const idx = Number(item.name.slice(0, 2));
+  if (idx < FROM || idx > TO) continue;
   const active = await pageFor(item.role || 'public');
   const target = item.path;
 
@@ -115,7 +128,7 @@ for (const item of PAGES) {
     failures++;
     continue;
   }
-  await sleep(900);
+  await sleep(1250);
   const file = `${OUT}/${item.name}.png`;
   await active.screenshot({ path: file, fullPage: true });
   const heading = await active.$eval('h1', (el) => el.textContent?.trim()).catch(() => '(no h1)');

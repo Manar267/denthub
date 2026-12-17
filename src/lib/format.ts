@@ -64,3 +64,17 @@ export function initials(name: string): string {
 export function dayKey(d: Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
+
+/** First name without an honorific, so "Dr. Hala Mostafa El-Kholy" shows as "Hala". */
+export function firstName(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  const withoutTitle = /^(dr|prof|professor|mr|mrs|ms)\.?$/i.test(parts[0] ?? '') ? parts.slice(1) : parts;
+  return withoutTitle[0] ?? name;
+}
+
+/** Surname for compact top-bar labels, skipping honorifics. */
+export function surname(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  const withoutTitle = /^(dr|prof|professor|mr|mrs|ms)\.?$/i.test(parts[0] ?? '') ? parts.slice(1) : parts;
+  return withoutTitle[withoutTitle.length - 1] ?? name;
+}

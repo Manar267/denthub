@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
+import SuccessBurst from '@/components/SuccessBurst';
 import Icon from '@/components/Icon';
 import { fmtDate } from '@/lib/format';
 
@@ -83,6 +84,7 @@ export default async function AssignmentsPage({
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
+      {searchParams.ok ? <SuccessBurst trigger={searchParams.ok} /> : null}
       {searchParams.error ? <Banner kind="error" title={searchParams.error} /> : null}
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">

@@ -853,8 +853,24 @@ async function main() {
     }
   });
 
+  const minaSession = await prisma.treatmentSession.findFirst({
+    where: { planId: planYoussef.id, sessionNumber: 1 }
+  });
+  if (minaSession) {
+    await prisma.review.create({
+      data: {
+        sessionId: minaSession.id,
+        studentId: mina.id,
+        patientId: patients[3].id,
+        rating: 4,
+        comment: 'Mina explained the gum treatment clearly and the cleaning was gentle. The clinic ran a little late.',
+        createdAt: cairo(-15, 18)
+      }
+    });
+  }
+
   // refresh rating aggregates from the reviews just written
-  for (const studentId of [fatma.id, nada.id]) {
+  for (const studentId of [fatma.id, nada.id, mina.id]) {
     const reviews = await prisma.review.findMany({ where: { studentId } });
     await prisma.studentProfile.update({
       where: { userId: studentId },

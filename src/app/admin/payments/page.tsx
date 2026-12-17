@@ -2,6 +2,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { releasePaymentAction, verifyPaymentAction } from '@/lib/actions/admin';
 import { Badge, Banner, Card, CardTitle, PageHeader, Stat, StatusBadge } from '@/components/ui';
+import SuccessBurst from '@/components/SuccessBurst';
 import { fmtDate, fmtMoney } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,7 @@ export default async function PaymentsPage({
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
+      {searchParams.ok ? <SuccessBurst trigger={searchParams.ok} /> : null}
       {searchParams.error ? <Banner kind="error" title={searchParams.error} /> : null}
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -33,7 +33,12 @@ export default async function AdminDashboard() {
     prisma.payment.count({ where: { status: 'PENDING' } }),
     prisma.payment.aggregate({ where: { status: 'RELEASED' }, _sum: { amount: true, commission: true } }),
     prisma.payment.aggregate({ where: { status: { in: ['PENDING', 'VERIFIED'] } }, _sum: { amount: true } }),
-    prisma.auditLog.findMany({ include: { actor: true }, orderBy: { createdAt: 'desc' }, take: 8 }),
+    prisma.auditLog.findMany({
+      where: { action: { notIn: ['LOGIN', 'LOGOUT'] } },
+      include: { actor: true },
+      orderBy: { createdAt: 'desc' },
+      take: 8
+    }),
     prisma.studentProfile.findMany({ include: { user: true, section: true }, where: { ratingCount: { gt: 0 } } }),
     prisma.payment.findMany({ where: { status: 'PENDING' }, include: { patient: true }, orderBy: { createdAt: 'asc' }, take: 3 })
   ]);

@@ -3,6 +3,7 @@ import Icon from './Icon';
 import NavLinks, { type NavItem } from './NavLinks';
 import { ToothIcon } from './ToothIcon';
 import { Avatar } from './ui';
+import { firstName, surname } from '@/lib/format';
 import { logoutAction } from '@/lib/actions/auth';
 
 export type ShellUser = {
@@ -29,7 +30,7 @@ export default function Shell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[268px] flex-col border-r border-line bg-white/90 px-4 py-6 backdrop-blur lg:flex">
         <Link href={root} className="mb-7 flex items-center gap-3 px-2">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint text-action shadow-softer">
@@ -94,7 +95,7 @@ export default function Shell({
               </Link>
               <div className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3">
                 <Avatar name={user.fullName} size={28} />
-                <span className="hidden text-[12.5px] font-semibold text-ink sm:block">{user.fullName.split(' ')[0]}</span>
+                <span className="hidden text-[12.5px] font-semibold text-ink sm:block">{firstName(user.fullName)} {surname(user.fullName)}</span>
               </div>
             </div>
           </div>

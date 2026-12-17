@@ -8,7 +8,7 @@ const sans = localFont({
   display: 'swap',
   weight: '300 800'
 });
-import ToothBackground from '@/components/ToothBackground';
+import ToothField from '@/components/ToothField';
 
 export const metadata: Metadata = {
   title: 'DentHub · University Dental Healthcare Coordination',
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={sans.variable}>
       <body className="min-h-screen bg-white font-sans antialiased">
-        <ToothBackground />
+        <ToothField />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

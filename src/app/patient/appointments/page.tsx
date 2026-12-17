@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { cancelAppointmentAction } from '@/lib/actions/patient';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
+import SuccessBurst from '@/components/SuccessBurst';
 import Icon from '@/components/Icon';
 import { fmtDate, fmtDateTime, fmtTime } from '@/lib/format';
 
@@ -38,6 +39,7 @@ export default async function AppointmentsPage({
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
+      {searchParams.ok ? <SuccessBurst trigger={searchParams.ok} /> : null}
       {searchParams.error ? <Banner kind="error" title={searchParams.error} /> : null}
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
