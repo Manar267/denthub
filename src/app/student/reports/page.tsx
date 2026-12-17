@@ -5,7 +5,7 @@ import { saveReportAction } from '@/lib/actions/student';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { caseTitle, fmtDate, sectionName, sessionProcedure } from '@/lib/format';
+import { caseTitle, fmtDate, reportFindings, reportTitle, sectionName, sessionProcedure } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -92,8 +92,7 @@ export default async function ReportsPage({
                     name="title"
                     className="input"
                     defaultValue={
-                      selected.report?.title ??
-                      `${t['sd.session']} ${selected.sessionNumber} · ${sessionProcedure(selected)}`
+                      selected.report ? reportTitle(selected.report) : `${t['sd.session']} ${selected.sessionNumber} · ${sessionProcedure(selected)}`
                     }
                   />
                 </div>
@@ -104,7 +103,7 @@ export default async function ReportsPage({
                     name="findings"
                     required
                     className="textarea"
-                    defaultValue={selected.report?.findings ?? ''}
+                    defaultValue={selected.report ? reportFindings(selected.report) : ''}
                     placeholder={t['sr.findingsPh']}
                   />
                 </div>
@@ -165,10 +164,14 @@ export default async function ReportsPage({
                 .map((r) => (
                   <div key={r.id} className="rounded-2xl border border-line px-4 py-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[13px] font-semibold text-ink">{r.report?.title}</p>
+                      <p className="text-[13px] font-semibold text-ink">
+                        {r.report ? reportTitle(r.report) : ''}
+                      </p>
                       <StatusBadge status={r.report?.status ?? 'DRAFT'} />
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink/50">{r.report?.findings}</p>
+                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink/50">
+                      {r.report ? reportFindings(r.report) : ''}
+                    </p>
                     <p className="mt-1 text-[10.5px] uppercase tracking-[0.08em] text-ink/35">
                       {caseTitle(r.plan.case)} ·{' '}
                       {r.report?.submittedAt ? (

@@ -6,7 +6,7 @@ import { selectCaseAction } from '@/lib/actions/student';
 import { Badge, Banner, Card, CardTitle, Meta, PageHeader, ProgressBar, StatusBadge, label } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { appointmentReason, caseDescription, caseSymptoms, caseTitle, fmtDate, sectionCode, sectionName } from '@/lib/format';
+import { appointmentReason, caseDescription, caseSymptoms, caseTitle, fmtDate, localText, sectionCode, sectionName } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -118,13 +118,13 @@ export default async function CaseDetailPage({
               <Meta label={t['scd.age']} value={age ?? '—'} />
               <Meta label={t['scd.gender']} value={genderLabel(medical?.gender, t)} />
               <Meta label={t['scd.blood']} value={medical?.bloodType ?? '—'} />
-              <Meta label={t['scd.chronic']} value={medical?.chronicDiseases ?? t['scd.none']} />
-              <Meta label={t['scd.meds']} value={medical?.medications ?? t['scd.none']} />
-              <Meta label={t['scd.allergies']} value={medical?.allergies ?? t['scd.none']} />
+              <Meta label={t['scd.chronic']} value={localText(medical?.chronicDiseases, medical?.chronicDiseasesAr, t['scd.none'])} />
+              <Meta label={t['scd.meds']} value={localText(medical?.medications, medical?.medicationsAr, t['scd.none'])} />
+              <Meta label={t['scd.allergies']} value={localText(medical?.allergies, medical?.allergiesAr, t['scd.none'])} />
             </dl>
             <div className="mt-4 rounded-2xl bg-tint/60 px-4 py-3">
               <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['scd.concern']}</p>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-ink/70">{medical?.dentalConcerns ?? '—'}</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-ink/70">{localText(medical?.dentalConcerns, medical?.dentalConcernsAr)}</p>
             </div>
           </Card>
 

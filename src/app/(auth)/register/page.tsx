@@ -6,6 +6,7 @@ import { getCurrentUser, homeFor } from '@/lib/auth';
 import ToothButton from '@/components/ToothButton';
 import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
+import { academicYear, sectionCode, sectionName } from '@/lib/format';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import { getI18n } from '@/lib/locale';
 
@@ -135,10 +136,11 @@ export default async function RegisterPage({
                   <div>
                     <label className="label" htmlFor="academicYear">{t['auth.register.year']}</label>
                     <select id="academicYear" name="academicYear" className="select" defaultValue="Year 4">
-                      <option>Year 3</option>
-                      <option>Year 4</option>
-                      <option>Year 5</option>
-                      <option>Intern</option>
+                      {['Year 3', 'Year 4', 'Year 5', 'Intern'].map((year) => (
+                        <option key={year} value={year}>
+                          {academicYear(year)}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div className="sm:col-span-2">
@@ -147,7 +149,7 @@ export default async function RegisterPage({
                       <option value="">{t['auth.register.sectionPlaceholder']}</option>
                       {sections.map((s) => (
                         <option key={s.id} value={s.id}>
-                          {s.name} ({s.code})
+                          {sectionName(s)} ({sectionCode(s)})
                         </option>
                       ))}
                     </select>

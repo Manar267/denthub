@@ -194,6 +194,18 @@ against a schema it does not match. The committed history is: `init`, `arabic_cl
 - Arabic headings wrap instead of overflowing, and the bottom bar respects the safe area on notched phones
 - `scripts/check-mobile.mjs` walks every route at 390px and 768px, fails on any element that exceeds the viewport, and verifies the manifest, the icons, the service worker and the offline fallback
 
+## Clickable prototype
+
+A standalone clickable prototype of all 25 screens ships with the project and is served by the
+app itself:
+
+https://denthub-navy.vercel.app/prototype/
+
+It is plain HTML, CSS and JavaScript with no build step, Arabic and RTL by default with an English
+toggle, and it uses the same design system, fonts and copy as the application. The files live in
+`public/prototype/`, the entry point is `public/prototype/index.html`, and a single screen can be
+opened directly, for example `/prototype/12-student-cases.html`.
+
 ## Screenshots
 
 Both locales, the same 24 pages, one PNG per page, captured at 1440px wide and full page from the

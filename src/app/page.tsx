@@ -4,7 +4,7 @@ import ToothButton from '@/components/ToothButton';
 import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
 import { Avatar } from '@/components/ui';
-import { fmtDate, fmtTime, sectionCode, sectionName } from '@/lib/format';
+import { fmtDate, fmtTime, sectionCode, sectionDescription, sectionName } from '@/lib/format';
 import Tooth3DLazy from '@/components/Tooth3DLazy';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import ToothNotes from '@/components/ToothNotes';
@@ -240,7 +240,7 @@ export default async function LandingPage() {
                 <Avatar name={s.user.fullName} size={40} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14.5px] font-bold text-ink">{s.user.fullName}</p>
-                  <p className="truncate text-[12px] text-ink/50">{s.section?.name ?? '—'}</p>
+                  <p className="truncate text-[12px] text-ink/50">{s.section ? sectionName(s.section) : '—'}</p>
                 </div>
                 <div className="text-end">
                   <p className="flex items-center gap-1 text-[15px] font-bold text-ink">
@@ -275,9 +275,11 @@ export default async function LandingPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map((section) => (
             <div key={section.id} className="rounded-xl2 border border-line bg-white p-5 shadow-softer">
-              <span className="chip">{section.code}</span>
-              <h3 className="mt-3 text-[15px] font-bold leading-snug text-ink">{section.name}</h3>
-              <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-ink/55">{section.description}</p>
+              <span className="chip">{sectionCode(section)}</span>
+              <h3 className="mt-3 text-[15px] font-bold leading-snug text-ink">{sectionName(section)}</h3>
+              <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-ink/55">
+                {sectionDescription(section)}
+              </p>
               <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[11.5px] font-semibold text-ink/50">
                 <span>
                   {section._count.slots} {t['landing.sections.slots']}

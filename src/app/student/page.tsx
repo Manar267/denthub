@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge, label } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { academicYear, caseTitle, firstName, fmtDate, sectionCode, sectionName, sessionProcedure } from '@/lib/format';
+import { academicYear, appointmentReason, caseTitle, firstName, fmtDate, reportTitle, sectionCode, sectionName, sessionProcedure, slotRoom } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -176,10 +176,10 @@ export default async function StudentDashboard() {
               <>
                 <p className="mt-2 text-[20px] font-bold leading-tight text-ink">{fmtDate(nextAppointment.slot.startsAt)}</p>
                 <p className="text-[13px] font-semibold text-ink/60">
-                  {nextAppointment.slot.section.code} · {nextAppointment.slot.room}
+                  {sectionCode(nextAppointment.slot.section)} · {slotRoom(nextAppointment.slot)}
                 </p>
                 <p className="mt-3 text-[12.5px] text-ink/55">{nextAppointment.patient.fullName}</p>
-                <p className="text-[11.5px] text-ink/40">{nextAppointment.reason}</p>
+                <p className="text-[11.5px] text-ink/40">{appointmentReason(nextAppointment)}</p>
               </>
             ) : (
               <>
@@ -197,7 +197,7 @@ export default async function StudentDashboard() {
               {reports.map((r) => (
                 <div key={r.id} className="border-b border-line pb-3 last:border-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[13px] font-semibold leading-snug text-ink">{r.title}</p>
+                    <p className="text-[13px] font-semibold leading-snug text-ink">{reportTitle(r)}</p>
                     <StatusBadge status={r.status} />
                   </div>
                   <p className="mt-0.5 text-[11.5px] text-ink/45">

@@ -4,7 +4,7 @@ import { updateStudentProfileAction } from '@/lib/actions/student';
 import { Avatar, Badge, Banner, Card, CardTitle, Meta, PageHeader, ProgressBar, Stat, label } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { academicYear, caseTitle, fmtDate, sectionCode, timeAgo } from '@/lib/format';
+import { academicYear, caseTitle, fmtDate, localText, sectionCode, timeAgo } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -127,7 +127,7 @@ export default async function PerformancePage({
                   id="clinicalExperience"
                   name="clinicalExperience"
                   className="textarea"
-                  defaultValue={profile?.clinicalExperience ?? ''}
+                  defaultValue={localText(profile?.clinicalExperience, profile?.clinicalExperienceAr, '')}
                   placeholder={t['sp.experiencePh']}
                 />
               </div>
@@ -137,7 +137,7 @@ export default async function PerformancePage({
                   id="qualifications"
                   name="qualifications"
                   className="textarea min-h-[80px]"
-                  defaultValue={profile?.qualifications ?? ''}
+                  defaultValue={localText(profile?.qualifications, profile?.qualificationsAr, '')}
                   placeholder={t['sp.qualificationsPh']}
                 />
               </div>

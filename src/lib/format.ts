@@ -152,6 +152,27 @@ export function fmtDayNum(d: Date | string): string {
   return new Intl.DateTimeFormat(intlLocale(), { timeZone: TZ, day: '2-digit' }).format(new Date(d));
 }
 
+/** Free-text profile fields stored in both languages. */
+export function localText(
+  en: string | null | undefined,
+  ar: string | null | undefined,
+  fallback = '—'
+): string {
+  if (getLocale() === 'ar' && ar) return ar;
+  return en ?? fallback;
+}
+
+/** Clinical report title and findings, in the active locale. */
+export function reportTitle(r: { title: string; titleAr?: string | null }): string {
+  if (getLocale() === 'ar' && r.titleAr) return r.titleAr;
+  return r.title;
+}
+
+export function reportFindings(r: { findings: string; findingsAr?: string | null }): string {
+  if (getLocale() === 'ar' && r.findingsAr) return r.findingsAr;
+  return r.findings;
+}
+
 /** Case symptoms as the patient reported them, in the active locale. */
 export function caseSymptoms(
   c: { symptoms?: string | null; symptomsAr?: string | null },

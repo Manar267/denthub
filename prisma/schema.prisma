@@ -58,14 +58,20 @@ model PatientProfile {
   dateOfBirth      DateTime?
   gender           String?
   address          String?
+  addressAr        String?
   bloodType        String?
   emergencyContact String?
 
   chronicDiseases  String?
+  chronicDiseasesAr String?
   medications      String?
+  medicationsAr    String?
   allergies        String?
+  allergiesAr      String?
   symptoms         String?
+  symptomsAr       String?
   dentalConcerns   String?
+  dentalConcernsAr String?
 
   // UC-04 Verify Patient Identity — PENDING | VERIFIED | REJECTED
   verificationStatus String  @default("PENDING")
@@ -95,7 +101,9 @@ model StudentProfile {
   section         Section?  @relation(fields: [sectionId], references: [id])
 
   clinicalExperience String?
+  clinicalExperienceAr String?
   qualifications     String?
+  qualificationsAr   String?
 
   // HF-21 subscriptions: TRIAL | ACTIVE | EXPIRED
   subscriptionStatus String   @default("TRIAL")
@@ -270,7 +278,9 @@ model ClinicalReport {
   student    User     @relation(fields: [studentId], references: [id])
 
   title      String
+  titleAr    String?
   findings   String
+  findingsAr String?
   diagnosis  String?
   treatment  String?
   recommendations String?

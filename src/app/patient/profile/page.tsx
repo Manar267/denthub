@@ -4,7 +4,7 @@ import { updateMedicalProfileAction } from '@/lib/actions/patient';
 import { Banner, Badge, Card, CardTitle, Meta, PageHeader, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { fmtDate } from '@/lib/format';
+import { fmtDate, localText } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -130,19 +130,19 @@ export default async function MedicalProfilePage({
               </div>
               <div className="sm:col-span-2">
                 <label className="label" htmlFor="address">{t['prof.address']}</label>
-                <input id="address" name="address" className="input" defaultValue={profile?.address ?? ''} placeholder="Street, district, city" />
+                <input id="address" name="address" className="input" defaultValue={localText(profile?.address, profile?.addressAr, '')} placeholder="Street, district, city" />
               </div>
               <div className="sm:col-span-2">
                 <label className="label" htmlFor="chronicDiseases">{t['prof.chronic']}</label>
-                <textarea id="chronicDiseases" name="chronicDiseases" className="textarea" defaultValue={profile?.chronicDiseases ?? ''} placeholder={t['prof.chronicPlaceholder']} />
+                <textarea id="chronicDiseases" name="chronicDiseases" className="textarea" defaultValue={localText(profile?.chronicDiseases, profile?.chronicDiseasesAr, '')} placeholder={t['prof.chronicPlaceholder']} />
               </div>
               <div className="sm:col-span-2">
                 <label className="label" htmlFor="medications">{t['prof.meds']}</label>
-                <textarea id="medications" name="medications" className="textarea" defaultValue={profile?.medications ?? ''} placeholder={t['prof.medsPlaceholder']} />
+                <textarea id="medications" name="medications" className="textarea" defaultValue={localText(profile?.medications, profile?.medicationsAr, '')} placeholder={t['prof.medsPlaceholder']} />
               </div>
               <div>
                 <label className="label" htmlFor="allergies">{t['prof.allergies']}</label>
-                <textarea id="allergies" name="allergies" className="textarea min-h-[92px]" defaultValue={profile?.allergies ?? ''} placeholder={t['prof.allergiesPlaceholder']} />
+                <textarea id="allergies" name="allergies" className="textarea min-h-[92px]" defaultValue={localText(profile?.allergies, profile?.allergiesAr, '')} placeholder={t['prof.allergiesPlaceholder']} />
               </div>
               <div>
                 <label className="label" htmlFor="symptoms">{t['prof.symptoms']}</label>
@@ -150,7 +150,7 @@ export default async function MedicalProfilePage({
               </div>
               <div className="sm:col-span-2">
                 <label className="label" htmlFor="dentalConcerns">{t['prof.concerns']}</label>
-                <textarea id="dentalConcerns" name="dentalConcerns" className="textarea" defaultValue={profile?.dentalConcerns ?? ''} placeholder={t['prof.concernsPlaceholder']} />
+                <textarea id="dentalConcerns" name="dentalConcerns" className="textarea" defaultValue={localText(profile?.dentalConcerns, profile?.dentalConcernsAr, '')} placeholder={t['prof.concernsPlaceholder']} />
               </div>
             </div>
 
