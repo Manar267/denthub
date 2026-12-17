@@ -49,7 +49,7 @@ export default function MobileNav({
         className="safe-b fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur lg:hidden"
         aria-label={moreLabel}
       >
-        <div className="grid grid-cols-5 items-end gap-1 px-1.5 pt-1.5">
+        <div className="grid grid-cols-5 items-start gap-1 px-1.5 pt-1.5">
           {visible.map((item) => {
             const active = isActive(item.href);
             return (
