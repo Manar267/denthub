@@ -26,6 +26,24 @@ const ACTION_KEYS: Record<string, string> = {
   VERIFY_PAYMENT: 'ad.act.verifyPayment'
 };
 
+const ENTITY_LABELS: Record<string, string> = {
+  TreatmentSession: 'ad.entity.session',
+  PatientCase: 'ad.entity.case',
+  Appointment: 'ad.entity.appointment',
+  Payment: 'ad.entity.payment',
+  Section: 'ad.entity.section',
+  Slot: 'ad.entity.slot',
+  User: 'ad.entity.user',
+  StudentProfile: 'ad.entity.student',
+  PatientProfile: 'ad.entity.patient'
+};
+
+function entityLabel(entity: string | null, t: Record<string, string>): string {
+  if (!entity) return "—";
+  const key = ENTITY_LABELS[entity];
+  return key && t[key] ? t[key] : entity;
+}
+
 function actionLabel(action: string, t: Record<string, string>): string {
   const key = ACTION_KEYS[action];
   if (key && t[key]) return t[key];
@@ -168,7 +186,7 @@ export default async function AdminDashboard() {
                     <tr key={a.id}>
                       <td className="font-semibold text-ink">{actionLabel(a.action, t)}</td>
                       <td className="text-ink/60">{a.actor?.fullName ?? t['ad.system']}</td>
-                      <td className="text-ink/50">{a.entity}</td>
+                      <td className="text-ink/50">{entityLabel(a.entity, t)}</td>
                       <td className="text-ink/45">{timeAgo(a.createdAt)}</td>
                     </tr>
                   ))}

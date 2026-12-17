@@ -4,8 +4,20 @@ import { requireRole } from '@/lib/auth';
 import { toggleUserActiveAction, verifyPatientAction } from '@/lib/actions/admin';
 import { Avatar, Badge, Banner, Card, CardTitle, PageHeader, StatusBadge } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
+
+const ROLE_KEYS: Record<string, string> = {
+  PATIENT: 'au.role.PATIENT',
+  STUDENT: 'au.role.STUDENT',
+  ADMIN: 'au.role.ADMIN'
+};
+
+function roleLabel(role: string, t: Record<string, string>): string {
+  const key = ROLE_KEYS[role];
+  return key && t[key] ? t[key] : role.toLowerCase();
+}
 
 export default async function UsersPage({
   searchParams
@@ -13,6 +25,7 @@ export default async function UsersPage({
   searchParams: { role?: string; ok?: string; error?: string };
 }) {
   await requireRole('ADMIN');
+  const { t } = getI18n();
   const role = searchParams.role && searchParams.role !== 'all' ? searchParams.role : undefined;
 
   const [users, pending] = await Promise.all([
@@ -33,9 +46,9 @@ export default async function UsersPage({
   return (
     <>
       <PageHeader
-        eyebrow="Accounts"
-        title="Users and identity verification"
-        subtitle="Only a verified patient can book and hold a case. Every decision here is written to the audit log with the admin ID."
+        eyebrow={t['au.eyebrow']}
+        title={t['au.title']}
+        subtitle={t['au.subtitle']}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
@@ -44,13 +57,17 @@ export default async function UsersPage({
       <div className="space-y-5">
         <Card>
           <CardTitle
-            title={`Identity verification queue (${pending.length})`}
-            hint="Review the submitted national ID, then approve, reject, or ask for re-submission."
-            action={<Badge tone={pending.length ? 'warn' : 'success'}>{pending.length ? 'action needed' : 'clear'}</Badge>}
+            title={t['au.queueTitle'].replace('{n}', String(pending.length))}
+            hint={t['au.queueHint']}
+            action={
+              <Badge tone={pending.length ? 'warn' : 'success'}>
+                {pending.length ? t['au.actionNeeded'] : t['au.clear']}
+              </Badge>
+            }
           />
           {pending.length === 0 ? (
             <p className="rounded-2xl bg-tint/60 px-4 py-6 text-center text-[13px] text-ink/50">
-              No patient is waiting for verification.
+              {t['au.noPending']}
             </p>
           ) : (
             <div className="space-y-3">
@@ -62,27 +79,35 @@ export default async function UsersPage({
                       <div>
                         <p className="text-[14px] font-bold text-ink">{p.user.fullName}</p>
                         <p className="text-[11.5px] text-ink/50">
-                          {p.user.email} · submitted {fmtDate(p.createdAt)}
+                          {p.user.email} · {t['au.submitted']} <span dir="ltr">{fmtDate(p.createdAt)}</span>
                         </p>
                       </div>
                     </div>
                     <div className="rounded-xl bg-tint px-3 py-2">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink/40">National ID</p>
-                      <p className="font-mono text-[12px] font-semibold text-ink">{p.nationalId ?? 'not provided'}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink/40">
+                        {t['au.nationalId']}
+                      </p>
+                      <p className="font-mono text-[12px] font-semibold text-ink" dir="ltr">
+                        {p.nationalId ?? t['au.notProvided']}
+                      </p>
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                     <form action={verifyPatientAction} className="flex flex-wrap items-center gap-2">
                       <input type="hidden" name="profileId" value={p.id} />
-                      <input name="note" className="input w-[220px] py-2 text-[12px]" placeholder="Note to the patient (optional)" />
+                      <input
+                        name="note"
+                        className="input w-[220px] py-2 text-[12px]"
+                        placeholder={t['au.notePh']}
+                      />
                       <button type="submit" name="decision" value="VERIFIED" className="pill-primary px-4 py-2 text-[12px]">
-                        Approve
+                        {t['au.approve']}
                       </button>
                       <button type="submit" name="decision" value="PENDING" className="pill-line px-4 py-2 text-[12px]">
-                        Request re-submission
+                        {t['au.requestAgain']}
                       </button>
                       <button type="submit" name="decision" value="REJECTED" className="pill-danger px-4 py-2 text-[12px]">
-                        Reject
+                        {t['au.reject']}
                       </button>
                     </form>
                   </div>
@@ -94,18 +119,18 @@ export default async function UsersPage({
 
         <Card>
           <CardTitle
-            title={`All accounts (${users.length})`}
+            title={t['au.allTitle'].replace('{n}', String(users.length))}
             action={
               <div className="flex gap-1.5">
-                {tabs.map((t) => (
+                {tabs.map((tab) => (
                   <Link
-                    key={t}
-                    href={`/admin/users?role=${t}`}
+                    key={tab}
+                    href={`/admin/users?role=${tab}`}
                     className={`rounded-full px-3 py-1.5 text-[11.5px] font-semibold ${
-                      (role ?? 'all') === t ? 'bg-action text-white' : 'bg-tint text-ink/60'
+                      (role ?? 'all') === tab ? 'bg-action text-white' : 'bg-tint text-ink/60'
                     }`}
                   >
-                    {t === 'all' ? 'All' : t.toLowerCase()}
+                    {tab === 'all' ? t['au.all'] : roleLabel(tab, t)}
                   </Link>
                 ))}
               </div>
@@ -115,11 +140,11 @@ export default async function UsersPage({
             <table className="tbl">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Role</th>
-                  <th>Identifier</th>
-                  <th>Status</th>
-                  <th>Joined</th>
+                  <th>{t['au.thName']}</th>
+                  <th>{t['au.thRole']}</th>
+                  <th>{t['au.thIdentifier']}</th>
+                  <th>{t['au.thStatus']}</th>
+                  <th>{t['au.thJoined']}</th>
                   <th />
                 </tr>
               </thead>
@@ -137,7 +162,7 @@ export default async function UsersPage({
                     </td>
                     <td>
                       <Badge tone={u.role === 'ADMIN' ? 'info' : u.role === 'STUDENT' ? 'neutral' : 'muted'}>
-                        {u.role.toLowerCase()}
+                        {roleLabel(u.role, t)}
                       </Badge>
                     </td>
                     <td className="font-mono text-[11.5px] text-ink/55">
@@ -147,16 +172,20 @@ export default async function UsersPage({
                       {u.role === 'PATIENT' && u.patientProfile ? (
                         <StatusBadge status={u.patientProfile.verificationStatus} />
                       ) : (
-                        <Badge tone={u.isActive ? 'success' : 'danger'}>{u.isActive ? 'active' : 'disabled'}</Badge>
+                        <Badge tone={u.isActive ? 'success' : 'danger'}>
+                          {u.isActive ? t['au.active'] : t['au.disabled']}
+                        </Badge>
                       )}
                     </td>
-                    <td className="text-ink/45">{fmtDate(u.createdAt)}</td>
+                    <td className="text-ink/45" dir="ltr">
+                      {fmtDate(u.createdAt)}
+                    </td>
                     <td className="text-right">
                       {u.role !== 'ADMIN' ? (
                         <form action={toggleUserActiveAction}>
                           <input type="hidden" name="userId" value={u.id} />
                           <button type="submit" className="text-[11.5px] font-semibold text-ink/45 hover:text-[#9B3A46]">
-                            {u.isActive ? 'Deactivate' : 'Reactivate'}
+                            {u.isActive ? t['au.deactivate'] : t['au.reactivate']}
                           </button>
                         </form>
                       ) : null}
