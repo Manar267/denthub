@@ -12,6 +12,7 @@ const BASE = process.env.BASE_URL || 'http://localhost:3000';
 const OUT = process.env.SHOT_DIR || '/downloads/denthub-shots';
 const filter = process.argv[2] || '';
 const FROM = Number(process.env.FROM || 1);
+const LOCALE = process.env.LOCALE || 'ar';
 const TO = Number(process.env.TO || 99);
 
 mkdirSync(OUT, { recursive: true });
@@ -81,12 +82,27 @@ async function newPage() {
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 950, deviceScaleFactor: 2 });
   page.setDefaultNavigationTimeout(45000);
+  const cdp = await page.createCDPSession();
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCookie', {
+    name: 'denthub_locale',
+    value: LOCALE,
+    domain: 'localhost',
+    path: '/'
+  });
+  await cdp.detach();
   return page;
 }
 
 async function login(page, account) {
   const cdp = await page.createCDPSession();
   await cdp.send('Network.clearBrowserCookies');
+  await cdp.send('Network.setCookie', {
+    name: 'denthub_locale',
+    value: LOCALE,
+    domain: 'localhost',
+    path: '/'
+  });
   await cdp.detach();
   await page.goto(`${BASE}/login`, { waitUntil: 'networkidle2' });
   await page.type('#email', account.email);
