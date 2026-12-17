@@ -3,12 +3,39 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { Avatar, Badge, Card, CardTitle, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { fmtDate, fmtDateTime, fmtMoney, timeAgo } from '@/lib/format';
+import { fmtDate, fmtDateTime, fmtMoney, sectionCode, sectionName, timeAgo } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
+const ACTION_KEYS: Record<string, string> = {
+  ASSIGN_CASE: 'ad.act.assignCase',
+  BOOK_APPOINTMENT: 'ad.act.book',
+  BROADCAST_NOTIFICATION: 'ad.act.broadcast',
+  CANCEL_APPOINTMENT: 'ad.act.cancelAppt',
+  CANCEL_SLOT: 'ad.act.cancelSlot',
+  CLOSE_CASE: 'ad.act.closeCase',
+  COMPLETE_SESSION: 'ad.act.completeSession',
+  CREATE_SECTION: 'ad.act.createSection',
+  CREATE_SLOT: 'ad.act.createSlot',
+  CREATE_TREATMENT_PLAN: 'ad.act.createPlan',
+  REGISTER_ACCOUNT: 'ad.act.register',
+  RELEASE_PAYMENT: 'ad.act.releasePayment',
+  SELECT_CASE: 'ad.act.selectCase',
+  UPDATE_MEDICAL_PROFILE: 'ad.act.updateProfile',
+  VERIFY_PAYMENT: 'ad.act.verifyPayment'
+};
+
+function actionLabel(action: string, t: Record<string, string>): string {
+  const key = ACTION_KEYS[action];
+  if (key && t[key]) return t[key];
+  return action.replaceAll('_', ' ').toLowerCase();
+}
+
+
 export default async function AdminDashboard() {
   await requireRole('ADMIN');
+  const { t } = getI18n();
 
   const [
     patients,
@@ -53,49 +80,71 @@ export default async function AdminDashboard() {
   return (
     <>
       <PageHeader
-        eyebrow={`${fmtDate(new Date())} · clinic operations`}
-        title="Clinic overview"
-        subtitle="Every section, case and payment in one operational view."
+        eyebrow={`${t['ad.eyebrow']} · ${fmtDate(new Date())}`}
+        title={t['ad.title']}
+        subtitle={t['ad.subtitle']}
         actions={
           <>
-            <Link href="/admin/payments" className="pill-line">Payment queue</Link>
-            <Link href="/admin/cases" className="pill-primary">Review cases</Link>
+            <Link href="/admin/payments" className="pill-line">{t['ad.paymentQueue']}</Link>
+            <Link href="/admin/cases" className="pill-primary">{t['ad.reviewCases']}</Link>
           </>
         }
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Registered users" value={patients + students + 1} icon="users" hint={`${patients} patients · ${students} students`} />
-        <Stat label="Upcoming appointments" value={upcomingAppointments} icon="calendar" tone="tint" hint="confirmed slots" />
-        <Stat label="Cases in treatment" value={assignedCases} icon="folder" hint={`${openCases} still open`} />
-        <Stat label="Pending payments" value={pendingPayments} icon="card" tone="success" hint={fmtMoney(heldAgg._sum.amount ?? 0) + ' held'} />
+        <Stat
+          label={t['ad.regUsers']}
+          value={patients + students + 1}
+          icon="users"
+          hint={t['ad.usersHint'].replace('{patients}', String(patients)).replace('{students}', String(students))}
+        />
+        <Stat
+          label={t['ad.upcoming']}
+          value={upcomingAppointments}
+          icon="calendar"
+          tone="tint"
+          hint={t['ad.confirmedSlots']}
+        />
+        <Stat
+          label={t['ad.inTreatment']}
+          value={assignedCases}
+          icon="folder"
+          hint={t['ad.stillOpen'].replace('{n}', String(openCases))}
+        />
+        <Stat
+          label={t['ad.pendingPayments']}
+          value={pendingPayments}
+          icon="card"
+          tone="success"
+          hint={t['ad.held'].replace('{amount}', fmtMoney(heldAgg._sum.amount ?? 0))}
+        />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-5">
           <Card>
-            <CardTitle title="Work queues" hint="What needs an administrator decision today." />
+            <CardTitle title={t['ad.queues']} hint={t['ad.queuesHint']} />
             <div className="grid gap-3 sm:grid-cols-3">
               <Link href="/admin/users" className="rounded-2xl border border-line p-4 transition hover:border-action/40 hover:bg-tint/30">
                 <p className="text-[26px] font-bold leading-none text-ink">{pendingIdentities}</p>
-                <p className="mt-2 text-[12px] font-semibold text-ink/70">Identities to verify</p>
+                <p className="mt-2 text-[12px] font-semibold text-ink/70">{t['ad.identitiesToVerify']}</p>
                 <p className="mt-0.5 text-[11px] text-ink/40">UC-04</p>
               </Link>
               <Link href="/admin/payments" className="rounded-2xl border border-line p-4 transition hover:border-action/40 hover:bg-tint/30">
                 <p className="text-[26px] font-bold leading-none text-ink">{pendingPayments}</p>
-                <p className="mt-2 text-[12px] font-semibold text-ink/70">Payments to check</p>
+                <p className="mt-2 text-[12px] font-semibold text-ink/70">{t['ad.paymentsToCheck']}</p>
                 <p className="mt-0.5 text-[11px] text-ink/40">HF-22</p>
               </Link>
               <Link href="/admin/cases" className="rounded-2xl border border-line p-4 transition hover:border-action/40 hover:bg-tint/30">
                 <p className="text-[26px] font-bold leading-none text-ink">{openCases}</p>
-                <p className="mt-2 text-[12px] font-semibold text-ink/70">Unassigned cases</p>
+                <p className="mt-2 text-[12px] font-semibold text-ink/70">{t['ad.unassigned']}</p>
                 <p className="mt-0.5 text-[11px] text-ink/40">HF-13</p>
               </Link>
             </div>
 
             <div className="mt-5 rounded-2xl bg-tint/60 px-4 py-3.5">
               <div className="flex items-center justify-between">
-                <p className="text-[12px] font-semibold text-ink/70">Identity verification progress</p>
+                <p className="text-[12px] font-semibold text-ink/70">{t['ad.verifProgress']}</p>
                 <p className="text-[12px] font-bold text-ink">{verificationProgress}%</p>
               </div>
               <ProgressBar value={verificationProgress} total={100} className="mt-2" />
@@ -103,22 +152,22 @@ export default async function AdminDashboard() {
           </Card>
 
           <Card>
-            <CardTitle title="Recent account and case activity" action={<Badge tone="muted">audit log</Badge>} />
+            <CardTitle title={t['ad.activity']} action={<Badge tone="muted">{t['ad.auditLog']}</Badge>} />
             <div className="table-wrap">
               <table className="tbl">
                 <thead>
                   <tr>
-                    <th>Action</th>
-                    <th>Actor</th>
-                    <th>Entity</th>
-                    <th>When</th>
+                    <th>{t['ad.action']}</th>
+                    <th>{t['ad.actor']}</th>
+                    <th>{t['ad.entity']}</th>
+                    <th>{t['ad.when']}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {audit.map((a) => (
                     <tr key={a.id}>
-                      <td className="font-semibold text-ink">{a.action.replaceAll('_', ' ').toLowerCase()}</td>
-                      <td className="text-ink/60">{a.actor?.fullName ?? 'system'}</td>
+                      <td className="font-semibold text-ink">{actionLabel(a.action, t)}</td>
+                      <td className="text-ink/60">{a.actor?.fullName ?? t['ad.system']}</td>
                       <td className="text-ink/50">{a.entity}</td>
                       <td className="text-ink/45">{timeAgo(a.createdAt)}</td>
                     </tr>
@@ -129,7 +178,10 @@ export default async function AdminDashboard() {
           </Card>
 
           <Card>
-            <CardTitle title="Payments waiting for verification" action={<InlineLink href="/admin/payments">Open queue</InlineLink>} />
+            <CardTitle
+              title={t['ad.paymentsWaiting']}
+              action={<InlineLink href="/admin/payments">{t['ad.openQueue']}</InlineLink>}
+            />
             <div className="space-y-2.5">
               {pendingPaymentRows.map((p) => (
                 <div key={p.id} className="flex items-center justify-between rounded-2xl border border-line px-4 py-3">
@@ -143,14 +195,16 @@ export default async function AdminDashboard() {
                   </div>
                 </div>
               ))}
-              {pendingPaymentRows.length === 0 ? <p className="text-[13px] text-ink/50">Queue is clear.</p> : null}
+              {pendingPaymentRows.length === 0 ? (
+                <p className="text-[13px] text-ink/50">{t['ad.queueClear']}</p>
+              ) : null}
             </div>
           </Card>
         </div>
 
         <div className="space-y-5">
           <Card>
-            <CardTitle title="This month's top three" hint="Average rating, then completed sessions." />
+            <CardTitle title={t['ad.topThree']} hint={t['ad.topHint']} />
             <div className="space-y-3">
               {top.map((s, i) => (
                 <div key={s.id} className="flex items-center gap-3">
@@ -160,36 +214,37 @@ export default async function AdminDashboard() {
                   <Avatar name={s.user.fullName} size={30} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-semibold text-ink">{s.user.fullName}</p>
-                    <p className="text-[10.5px] text-ink/40">{s.section?.code}</p>
+                    <p className="text-[10.5px] text-ink/40">{s.section ? sectionCode(s.section) : '—'}</p>
                   </div>
                   <span className="text-[12px] font-bold text-ink">{s.avg.toFixed(1)}</span>
                 </div>
               ))}
-              {top.length === 0 ? <p className="text-[13px] text-ink/50">No reviewed student yet.</p> : null}
+              {top.length === 0 ? <p className="text-[13px] text-ink/50">{t['ad.noReviewed']}</p> : null}
             </div>
           </Card>
 
           <div className="rounded-xl2 bg-tint p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-actionDeep/70">Released funds</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-actionDeep/70">{t['ad.releasedFunds']}</p>
             <p className="mt-2 text-[30px] font-bold leading-none tracking-[-0.03em] text-ink">
               {fmtMoney(released._sum.amount ?? 0)}
             </p>
             <p className="mt-1 text-[12px] text-ink/55">
-              platform commission {fmtMoney(released._sum.commission ?? 0)}
+              {t['ad.commission'].replace('{amount}', fmtMoney(released._sum.commission ?? 0))}
             </p>
-            <p className="mt-3 text-[11.5px] leading-relaxed text-ink/45">
-              Funds are released only after the treatment plan is completed.
-            </p>
+            <p className="mt-3 text-[11.5px] leading-relaxed text-ink/45">{t['ad.releasedNote']}</p>
           </div>
 
           <Card>
-            <CardTitle title="Sections at a glance" />
+            <CardTitle title={t['ad.sectionsGlance']} />
             <div className="space-y-2">
               {(await prisma.section.findMany({ include: { _count: { select: { slots: true, cases: true, students: true } } }, orderBy: { name: 'asc' } })).map((s) => (
                 <div key={s.id} className="flex items-center justify-between rounded-xl bg-tint/50 px-3 py-2">
-                  <span className="text-[12px] font-semibold text-ink">{s.code}</span>
+                  <span className="text-[12px] font-semibold text-ink">{sectionName(s)}</span>
                   <span className="text-[11px] text-ink/45">
-                    {s._count.slots} slots · {s._count.cases} cases · {s._count.students} students
+                    {t['ad.counts']
+                      .replace('{slots}', String(s._count.slots))
+                      .replace('{cases}', String(s._count.cases))
+                      .replace('{students}', String(s._count.students))}
                   </span>
                 </div>
               ))}

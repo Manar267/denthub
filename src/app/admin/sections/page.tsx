@@ -3,6 +3,8 @@ import { requireRole } from '@/lib/auth';
 import { createSectionAction, toggleSectionAction } from '@/lib/actions/admin';
 import { Banner, Badge, Card, CardTitle, PageHeader, StatusBadge } from '@/components/ui';
 import ToothButton from '@/components/ToothButton';
+import { sectionCode, sectionDescription, sectionName } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +14,7 @@ export default async function SectionsPage({
   searchParams: { ok?: string; error?: string };
 }) {
   await requireRole('ADMIN');
+  const { t } = getI18n();
 
   const sections = await prisma.section.findMany({
     include: {
@@ -24,9 +27,9 @@ export default async function SectionsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Sections"
-        title="University dental sections"
-        subtitle="Each section owns its capacity, its slots and the cases routed to it. Closing a section stops new bookings without deleting history."
+        eyebrow={t['as.eyebrow']}
+        title={t['as.title']}
+        subtitle={t['as.subtitle']}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
@@ -34,17 +37,17 @@ export default async function SectionsPage({
 
       <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
         <Card>
-          <CardTitle title={`Sections (${sections.length})`} hint="Capacity is the number of patients the section accepts per rotation." />
+          <CardTitle title={t['as.cardTitle'].replace('{n}', String(sections.length))} hint={t['as.cardHint']} />
           <div className="table-wrap">
             <table className="tbl">
               <thead>
                 <tr>
-                  <th>Section</th>
-                  <th>Capacity</th>
-                  <th>Open slots</th>
-                  <th>Cases</th>
-                  <th>Students</th>
-                  <th>State</th>
+                  <th>{t['as.thSection']}</th>
+                  <th>{t['as.thCapacity']}</th>
+                  <th>{t['as.thSlots']}</th>
+                  <th>{t['as.thCases']}</th>
+                  <th>{t['as.thStudents']}</th>
+                  <th>{t['as.thState']}</th>
                   <th />
                 </tr>
               </thead>
@@ -53,10 +56,10 @@ export default async function SectionsPage({
                   <tr key={s.id}>
                     <td>
                       <div className="flex items-center gap-2">
-                        <span className="chip">{s.code}</span>
+                        <span className="chip">{sectionCode(s)}</span>
                         <div>
-                          <p className="text-[13px] font-semibold text-ink">{s.name}</p>
-                          <p className="max-w-[260px] truncate text-[11px] text-ink/40">{s.description}</p>
+                          <p className="text-[13px] font-semibold text-ink">{sectionName(s)}</p>
+                          <p className="max-w-[260px] truncate text-[11px] text-ink/40">{sectionDescription(s)}</p>
                         </div>
                       </div>
                     </td>
@@ -64,12 +67,18 @@ export default async function SectionsPage({
                     <td className="text-ink/60">{s.slots.length}</td>
                     <td className="text-ink/60">{s._count.cases}</td>
                     <td className="text-ink/60">{s._count.students}</td>
-                    <td>{s.isActive ? <Badge tone="success">open</Badge> : <Badge tone="danger">closed</Badge>}</td>
+                    <td>
+                      {s.isActive ? (
+                        <Badge tone="success">{t['as.open']}</Badge>
+                      ) : (
+                        <Badge tone="danger">{t['as.closed']}</Badge>
+                      )}
+                    </td>
                     <td className="text-right">
                       <form action={toggleSectionAction}>
                         <input type="hidden" name="sectionId" value={s.id} />
                         <button type="submit" className="text-[11.5px] font-semibold text-action hover:text-actionDeep">
-                          {s.isActive ? 'Close' : 'Reopen'}
+                          {s.isActive ? t['as.close'] : t['as.reopen']}
                         </button>
                       </form>
                     </td>
@@ -81,37 +90,42 @@ export default async function SectionsPage({
         </Card>
 
         <Card>
-          <CardTitle title="Create a section" hint="Code is unique and appears on every case and slot." />
+          <CardTitle title={t['as.createTitle']} hint={t['as.createHint']} />
           <form action={createSectionAction} className="space-y-4">
             <div>
-              <label className="label" htmlFor="name">Section name</label>
-              <input id="name" name="name" required className="input" placeholder="Pediatric Dentistry" />
+              <label className="label" htmlFor="name">{t['as.name']}</label>
+              <input id="name" name="name" required className="input" placeholder={t['as.namePh']} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="label" htmlFor="code">Code</label>
+                <label className="label" htmlFor="code">{t['as.code']}</label>
                 <input id="code" name="code" required maxLength={6} className="input uppercase" placeholder="PEDO" />
               </div>
               <div>
-                <label className="label" htmlFor="capacity">Capacity</label>
+                <label className="label" htmlFor="capacity">{t['as.capacity']}</label>
                 <input id="capacity" name="capacity" type="number" min={1} defaultValue={8} className="input" />
               </div>
             </div>
             <div>
-              <label className="label" htmlFor="description">Description</label>
-              <textarea id="description" name="description" className="textarea min-h-[88px]" placeholder="What the section treats and who works in it." />
+              <label className="label" htmlFor="description">{t['as.description']}</label>
+              <textarea
+                id="description"
+                name="description"
+                className="textarea min-h-[88px]"
+                placeholder={t['as.descriptionPh']}
+              />
             </div>
             <div className="border-t border-line pt-4">
-              <ToothButton size="sm">Create section</ToothButton>
+              <ToothButton size="sm">{t['as.create']}</ToothButton>
             </div>
           </form>
 
           <div className="mt-6 rounded-2xl bg-tint/70 px-4 py-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Section rules</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['as.rules']}</p>
             <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-ink/55">
-              <li>Only open sections appear in the patient booking flow.</li>
-              <li>Closing a section keeps its cases and slots for the record.</li>
-              <li>Slots can only be created inside an open section.</li>
+              <li>{t['as.rule1']}</li>
+              <li>{t['as.rule2']}</li>
+              <li>{t['as.rule3']}</li>
             </ul>
           </div>
         </Card>

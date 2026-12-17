@@ -75,7 +75,7 @@ export default async function CasesPage({
         <div className="flex flex-wrap items-center gap-2">
           <span className="me-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sc.section']}</span>
           {chip(t['sc.allSections'], base({ section: 'all' }), !sectionFilter)}
-          {sections.map((s) => chip(s.code, base({ section: s.id }), sectionFilter === s.id))}
+          {sections.map((s) => chip(sectionCode(s), base({ section: s.id }), sectionFilter === s.id))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="me-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sc.urgency']}</span>
