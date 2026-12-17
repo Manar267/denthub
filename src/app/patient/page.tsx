@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import { ToothIcon } from '@/components/ToothIcon';
-import { academicYear, caseTitle, firstName, fmtDate, fmtTime, notificationBody, notificationTitle, sectionCode, sectionName, sessionProcedure, timeAgo } from '@/lib/format';
+import { academicYear, appointmentReason, caseTitle, firstName, fmtDate, fmtTime, notificationBody, notificationTitle, sectionCode, sectionName, sessionProcedure, slotRoom, timeAgo } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -90,7 +90,7 @@ export default async function PatientDashboard() {
                   <div className="mt-5 grid gap-3 sm:grid-cols-3">
                     <div className="rounded-2xl bg-white/85 px-4 py-3">
                       <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['patient.room']}</p>
-                      <p className="mt-1 text-[13px] font-semibold text-ink">{nextAppointment.slot.room ?? 'To be assigned'}</p>
+                      <p className="mt-1 text-[13px] font-semibold text-ink">{slotRoom(nextAppointment.slot, t['patient.room'])}</p>
                     </div>
                     <div className="rounded-2xl bg-white/85 px-4 py-3">
                       <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['patient.duration']}</p>
@@ -98,7 +98,7 @@ export default async function PatientDashboard() {
                     </div>
                     <div className="rounded-2xl bg-white/85 px-4 py-3">
                       <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['patient.reason']}</p>
-                      <p className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{nextAppointment.reason ?? t['patient.consultation']}</p>
+                      <p className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{appointmentReason(nextAppointment, t['patient.consultation'])}</p>
                     </div>
                   </div>
                   <div className="mt-5 flex flex-wrap items-center gap-4">

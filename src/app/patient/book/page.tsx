@@ -6,7 +6,7 @@ import { Badge, Card, CardTitle, EmptyState, PageHeader } from '@/components/ui'
 import Icon from '@/components/Icon';
 import { ToothIcon } from '@/components/ToothIcon';
 import ToothButton from '@/components/ToothButton';
-import { dayKey, fmtDate, fmtDayLong, fmtTime, sectionCode, sectionDescription, sectionName } from '@/lib/format';
+import { dayKey, fmtDate, fmtDayLong, fmtTime, sectionCode, sectionDescription, sectionName, slotRoom } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -110,13 +110,13 @@ export default async function BookPage({
               className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-pop"
             >
               <div className="flex items-start justify-between">
-                <span className="chip">{s.code}</span>
+                <span className="chip">{sectionCode(s)}</span>
                 <span className="text-action opacity-0 transition group-hover:opacity-100">
                   <Icon name="arrow" size={16} />
                 </span>
               </div>
-              <h3 className="mt-3 text-[17px] font-bold leading-snug text-ink">{s.name}</h3>
-              <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink/55">{s.description}</p>
+              <h3 className="mt-3 text-[17px] font-bold leading-snug text-ink">{sectionName(s)}</h3>
+              <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink/55">{sectionDescription(s)}</p>
               <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
                 <span className="text-[12px] font-semibold text-ink/50">{t['book.openSlots'].replace('{count}', String(s.slots.length))}</span>
                 <span className="text-[12px] font-bold text-action">{t['book.select']}</span>
@@ -162,7 +162,7 @@ export default async function BookPage({
                           <div>
                             <p className="text-[14px] font-bold text-ink">{fmtTime(s.startsAt)}</p>
                             <p className="text-[11.5px] text-ink/45">
-                              {s.durationMin} {t['book.min']} · {s.room}
+                              {s.durationMin} {t['book.min']} · {slotRoom(s)}
                             </p>
                           </div>
                           <span className="rounded-full bg-tint px-2.5 py-1 text-[10.5px] font-bold text-actionDeep">
@@ -230,7 +230,7 @@ export default async function BookPage({
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/70 pt-4">
                 <div>
                   <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['patient.room']}</dt>
-                  <dd className="mt-1 text-[13px] font-semibold text-ink">{slot.room}</dd>
+                  <dd className="mt-1 text-[13px] font-semibold text-ink">{slotRoom(slot)}</dd>
                 </div>
                 <div>
                   <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['book.patient']}</dt>

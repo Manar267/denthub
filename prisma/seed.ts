@@ -394,6 +394,12 @@ async function main() {
     [orth.id]: 'Clinic C · chair 4',
     [perio.id]: 'Clinic A · chair 5'
   };
+  const roomsAr: Record<string, string> = {
+    [cons.id]: 'عيادة أ · كرسي 2',
+    [surg.id]: 'عيادة ب · غرفة عمليات 1',
+    [orth.id]: 'عيادة ج · كرسي 4',
+    [perio.id]: 'عيادة أ · كرسي 5'
+  };
   // Two slots per section on each clinic day, over four days inside the next week.
   for (const sectionId of [cons.id, surg.id, orth.id, perio.id]) {
     for (const day of [1, 2, 4, 6]) {
@@ -420,6 +426,7 @@ async function main() {
         durationMin: 45,
         capacity: s.capacity,
         room: s.room,
+        roomAr: roomsAr[s.sectionId],
         status: 'OPEN'
       }
     });
@@ -451,6 +458,19 @@ async function main() {
     return appointment;
   }
 
+  const reasonsAr: Record<string, string> = {
+    'Sensitivity check on the upper right molars': 'كشف حساسية في الضرس العلوي يمين',
+    'Wisdom tooth pain and swelling': 'وجع وتورم في ضرس العقل',
+    'Orthodontic consultation': 'استشارة تقويم',
+    'Discuss a replacement for the missing molar': 'مناقشة تعويض الضرس المفقود',
+    'Clear aligner consultation': 'استشارة تقويم شفاف',
+    'Lower wisdom tooth pain': 'وجع في ضرس العقل السفلي',
+    'Periodontal check-up': 'كشف على اللثة',
+    'Chipped incisor repair': 'إصلاح كسر في الضرس الأمامي',
+    'Root canal treatment': 'حشو عصب',
+    'Gum bleeding assessment': 'تقييم نزيف اللثة',
+    'Session 4 · scaling and root planing, lower left quadrant': 'الجلسة 4 · تنظيف وتسوية الجذور، الربع السفلي شمال'
+  };
   const apptNourhan = await book(0, patients[0].id, { reason: 'Sensitivity check on the upper right molars' });
   await book(9, patients[1].id, { reason: 'Wisdom tooth pain and swelling' });
   await book(16, patients[2].id, { reason: 'Orthodontic consultation' });
@@ -1166,6 +1186,10 @@ descriptionAr:
     await prisma.auditLog.create({
       data: { actorId: a.actorId, action: a.action, entity: a.entity, createdAt: cairo(a.day, 12) }
     });
+  }
+
+  for (const [reason, reasonAr] of Object.entries(reasonsAr)) {
+    await prisma.appointment.updateMany({ where: { reason }, data: { reasonAr } });
   }
 
   // ---------------------------------------------------- Arabic clinical copy

@@ -151,3 +151,14 @@ export function fmtMonthShort(d: Date | string): string {
 export function fmtDayNum(d: Date | string): string {
   return new Intl.DateTimeFormat(intlLocale(), { timeZone: TZ, day: '2-digit' }).format(new Date(d));
 }
+
+/** Appointment reason and slot room, in the active locale. */
+export function appointmentReason(a: { reason?: string | null; reasonAr?: string | null }, fallback = ''): string {
+  if (getLocale() === 'ar' && a.reasonAr) return a.reasonAr;
+  return a.reason ?? fallback;
+}
+
+export function slotRoom(s: { room?: string | null; roomAr?: string | null }, fallback = '—'): string {
+  if (getLocale() === 'ar' && s.roomAr) return s.roomAr;
+  return s.room ?? fallback;
+}

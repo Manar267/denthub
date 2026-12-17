@@ -5,7 +5,7 @@ import { cancelAppointmentAction } from '@/lib/actions/patient';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import SuccessBurst from '@/components/SuccessBurst';
 import Icon from '@/components/Icon';
-import { fmtDate, fmtDateTime, fmtDayNum, fmtMonthShort, fmtTime, sectionName } from '@/lib/format';
+import { appointmentReason, fmtDate, fmtDateTime, fmtDayNum, fmtMonthShort, fmtTime, sectionName, slotRoom } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -95,7 +95,7 @@ export default async function AppointmentsPage({
                             {fmtDate(a.slot.startsAt)} · {fmtTime(a.slot.startsAt)} · {a.slot.durationMin} min
                           </p>
                           <p className="mt-0.5 text-[12px] text-ink/45">
-                            {a.slot.room} {a.reason ? `· ${a.reason}` : ''}
+                            {slotRoom(a.slot)} {a.reason ? `· ${appointmentReason(a)}` : ''}
                           </p>
                           {a.student ? (
                             <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-chip px-2.5 py-1 text-[11px] font-semibold text-actionDeep">
@@ -153,7 +153,7 @@ export default async function AppointmentsPage({
                     <tr key={a.id}>
                       <td className="font-semibold text-ink">{fmtDateTime(a.slot.startsAt)}</td>
                       <td>{sectionName(a.slot.section)}</td>
-                      <td className="text-ink/60">{a.slot.room}</td>
+                      <td className="text-ink/60">{slotRoom(a.slot)}</td>
                       <td className="text-ink/60">{a.student?.fullName ?? '—'}</td>
                       <td>
                         <StatusBadge status={a.status} />

@@ -136,6 +136,7 @@ model Slot {
   capacity   Int       @default(1)
   booked     Int       @default(0)
   room       String?
+  roomAr     String?
   // OPEN | FULL | CANCELLED
   status     String    @default("OPEN")
 
@@ -156,6 +157,7 @@ model Appointment {
   // BOOKED | CANCELLED | COMPLETED
   status     String    @default("BOOKED")
   reason     String?
+  reasonAr   String?
   bookedAt   DateTime  @default(now())
   cancelledAt DateTime?
   notes      String?
