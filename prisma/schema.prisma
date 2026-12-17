@@ -286,7 +286,9 @@ model Notification {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   title     String
+  titleAr   String?
   body      String
+  bodyAr    String?
   // BOOKING | APPOINTMENT | CASE | TREATMENT | REPORT | PAYMENT | SYSTEM
   type      String   @default("SYSTEM")
   link      String?

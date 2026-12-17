@@ -5,6 +5,7 @@ import { submitReviewAction } from '@/lib/actions/patient';
 import { Banner, Badge, Card, CardTitle, EmptyState, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import { caseDescription, caseTitle, fmtDate, sectionCode, sectionName, sessionProcedure } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,7 @@ export default async function ProgressPage({
   searchParams: { ok?: string; error?: string };
 }) {
   const user = await requireRole('PATIENT');
+  const { t } = getI18n();
 
   const cases = await prisma.patientCase.findMany({
     where: { patientId: user.id },
@@ -123,7 +125,7 @@ export default async function ProgressPage({
                             <div className="min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 py-3">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <p className="text-[13.5px] font-semibold text-ink">
-                                  Session {s.sessionNumber} · {sessionProcedure(s)}
+                                  {t['session.label'].replace('{n}', String(s.sessionNumber))} · {sessionProcedure(s)}
                                 </p>
                                 <StatusBadge status={s.status} />
                               </div>

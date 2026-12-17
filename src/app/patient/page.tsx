@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import { ToothIcon } from '@/components/ToothIcon';
-import { caseTitle, firstName, fmtDate, fmtTime, sectionCode, sectionName, timeAgo } from '@/lib/format';
+import { academicYear, caseTitle, firstName, fmtDate, fmtTime, notificationBody, notificationTitle, sectionCode, sectionName, sessionProcedure, timeAgo } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -45,7 +45,7 @@ export default async function PatientDashboard() {
   return (
     <>
       <PageHeader
-        eyebrow={`${fmtDate(new Date())} · Alexandria`}
+        eyebrow={`${fmtDate(new Date())} · ${t['patient.city']}`}
         title={t['patient.greeting'].replace('{name}', firstName(user.fullName))}
         subtitle={t['patient.subtitle']}
         actions={
@@ -156,12 +156,12 @@ export default async function PatientDashboard() {
                         {session.status === 'COMPLETED' ? <Icon name="check" size={13} /> : session.sessionNumber}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-semibold text-ink">{session.procedure}</p>
+                        <p className="truncate text-[13px] font-semibold text-ink">{sessionProcedure(session)}</p>
                         <p className="text-[11.5px] text-ink/45">
-                          Session {session.sessionNumber} ·{' '}
+                          {t['session.label'].replace('{n}', String(session.sessionNumber))} ·{' '}
                           {session.completedAt
-                            ? `completed ${fmtDate(session.completedAt)}`
-                            : `planned ${fmtDate(session.scheduledFor)}`}
+                            ? t['session.completedOn'].replace('{date}', fmtDate(session.completedAt))
+                            : t['session.plannedOn'].replace('{date}', fmtDate(session.scheduledFor))}
                         </p>
                       </div>
                       <StatusBadge status={session.status} />
@@ -208,9 +208,9 @@ export default async function PatientDashboard() {
                     .join('')}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-bold text-ink">{student.fullName}</p>
+                  <p dir="auto" className="truncate text-[14px] font-bold text-ink">{student.fullName}</p>
                   <p className="text-[12px] text-ink/50">
-                    {t['patient.team.role']} · {studentProfile?.academicYear ?? 'Year 4'} · {activeCase ? sectionCode(activeCase.section) : ''}
+                    {t['patient.team.role']} · {academicYear(studentProfile?.academicYear) ?? ''} · {activeCase ? sectionCode(activeCase.section) : ''}
                   </p>
                   <p className="mt-1 flex items-center gap-1 text-[12px] font-semibold text-ink/70">
                     <span className="text-[#E0A32B]">
@@ -243,8 +243,8 @@ export default async function PatientDashboard() {
                 <div key={n.id} className="flex gap-3">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.isRead ? 'bg-line' : 'bg-action'}`} />
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold leading-snug text-ink">{n.title}</p>
-                    <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink/50">{n.body}</p>
+                    <p dir="auto" className="text-[13px] font-semibold leading-snug text-ink">{notificationTitle(n)}</p>
+                    <p dir="auto" className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink/50">{notificationBody(n)}</p>
                     <p className="mt-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-ink/35">
                       {timeAgo(n.createdAt)}
                     </p>

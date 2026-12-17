@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { markAllReadAction, markNotificationReadAction } from '@/lib/actions/patient';
 import { Badge, Card, EmptyState, PageHeader } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { timeAgo } from '@/lib/format';
+import { notificationBody, notificationTitle, timeAgo } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -85,11 +85,11 @@ export default async function NotificationsPage({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[14px] font-bold text-ink">{n.title}</p>
+                    <p dir="auto" className="text-[14px] font-bold text-ink">{notificationTitle(n)}</p>
                     {!n.isRead ? <span className="h-1.5 w-1.5 rounded-full bg-action" /> : null}
                     <Badge tone={n.isRead ? 'muted' : 'info'}>{n.type.toLowerCase()}</Badge>
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-ink/60">{n.body}</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink/60">{notificationBody(n)}</p>
                   <div className="mt-2 flex items-center gap-4">
                     <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink/35">{timeAgo(n.createdAt)}</span>
                     {n.link ? (

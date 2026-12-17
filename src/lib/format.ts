@@ -72,13 +72,36 @@ export function sectionDescription(section: { description?: string | null; descr
 export function timeAgo(d: Date | string): string {
   const diff = Date.now() - new Date(d).getTime();
   const mins = Math.round(diff / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
+  const ar = getLocale() === 'ar';
+  if (mins < 1) return ar ? 'دلوقتي' : 'just now';
+  if (mins < 60) return ar ? `من ${mins} دقيقة` : `${mins}m ago`;
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return ar ? `من ${hours} ساعة` : `${hours}h ago`;
   const days = Math.round(hours / 24);
-  if (days < 30) return `${days}d ago`;
+  if (days < 30) return ar ? `من ${days} يوم` : `${days}d ago`;
   return fmtDate(d);
+}
+
+/** Academic year label in the active locale. */
+export function academicYear(year: string | null | undefined): string {
+  if (!year) return '';
+  if (getLocale() !== 'ar') return year;
+  const map: Record<string, string> = {
+    'Year 3': 'سنة تالتة',
+    'Year 4': 'سنة رابعة',
+    'Year 5': 'سنة خامسة',
+    Intern: 'امتياز'
+  };
+  return map[year] ?? year;
+}
+
+/** Notification copy written in the database, in the active locale. */
+export function notificationTitle(n: { title: string; titleAr?: string | null }): string {
+  return getLocale() === 'ar' && n.titleAr ? n.titleAr : n.title;
+}
+
+export function notificationBody(n: { body: string; bodyAr?: string | null }): string {
+  return getLocale() === 'ar' && n.bodyAr ? n.bodyAr : n.body;
 }
 
 export function initials(name: string): string {

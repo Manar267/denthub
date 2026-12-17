@@ -1168,6 +1168,69 @@ descriptionAr:
     });
   }
 
+  // ---------------------------------------------------- Arabic clinical copy
+  const caseDescAr: Record<string, string> = {
+    'Deep caries · upper right first molar':
+      'المريضة بتشتكي من وجع حاد مع المشروبات الباردة من تلات أسابيع. الكشف بيبيّن تسوس عميق في الضرس 16 من غير أي علامة على انفتاح العصب.',
+    'Impacted lower third molar':
+      'الضرس 38 طالع جزء منه وفي التهاب حول التاج. المريض عنده سكر نوع تاني متحكم فيه، فالأفضل ميعاد الصبح وتغطية بمضاد حيوي.',
+    'Fractured upper central incisor':
+      'كسر من الدرجة التانية في الضرس 11 بعد إصابة في الملعب. مفيش حركة والعصب سليم. هنعمل بناء بالكومبوزيت بعد الأشعة.',
+    'Crowding of the upper anterior teeth':
+      'زحمة متوسطة في الأسنان الأمامية بنقص مساحة 4 مم. التقويم الثابت مخطط على ست زيارات بتنشيط شهري.',
+    'Chronic generalised gingivitis':
+      'التهاب في اللثة على كل الأسنان مع نزيف عند السبر. الخطة تنظيف كامل للفم وتعليم العناية بالفم على خمس جلسات.',
+    'Irreversible pulpitis · root canal treatment':
+      'الضرس 46 عنده التهاب عصب مؤكد باختبار البرودة. حشو العصب خلص على تلات زيارات مع حشوة كومبوزيت.',
+    'Missing lower first molar · bridge assessment':
+      'الضرس 36 اتخلع من سنتين. المريضة بتفضّل حل ثابت. كوبري تلات وحدات على تلات زيارات.',
+    'Mild anterior spacing · clear aligner consult':
+      'فراغات 2 مم في الفك العلوي. التقويم الشفاف خلص على زيارتين وبدأت مرحلة التثبيت.'
+  };
+  for (const [title, descriptionAr] of Object.entries(caseDescAr)) {
+    await prisma.patientCase.updateMany({ where: { title }, data: { descriptionAr } });
+  }
+
+  const procedureAr: Record<string, string> = {
+    'Upper and lower arch impressions and bracket bonding': 'طبعات الفك العلوي والسفلي وتركيب الحاصرات',
+    'First archwire activation and oral hygiene review': 'أول تنشيط للسلك ومراجعة نظافة الفم',
+    'Full-mouth supragingival scaling, upper right quadrant': 'تنظيف جير للفم كله، الربع العلوي يمين',
+    'Scaling and root planing, upper left quadrant': 'تنظيف وتسوية الجذور، الربع العلوي شمال',
+    'Scaling and root planing, lower right quadrant': 'تنظيف وتسوية الجذور، الربع السفلي يمين',
+    'Scaling and root planing, lower left quadrant': 'تنظيف وتسوية الجذور، الربع السفلي شمال',
+    'Access cavity, working length determination and biomechanical preparation':
+      'فتح الضرس وتحديد طول القنوات والتحضير الميكانيكي',
+    'Obturation of the mesial and distal canals': 'حشو القنوات الأمامية والخلفية',
+    'Composite coronal restoration and occlusal adjustment': 'حشوة كومبوزيت وضبط الإطباق',
+    'Aligner fitting and attachment placement': 'تركيب التقويم الشفاف والملحقات',
+    'Retention review and final photographs': 'مراجعة التثبيت وتصوير نهائي',
+    'Second activation': 'التنشيط التاني'
+  };
+  for (const [procedure, procedureArText] of Object.entries(procedureAr)) {
+    await prisma.treatmentSession.updateMany({ where: { procedure }, data: { procedureAr: procedureArText } });
+  }
+
+  const notificationAr: Record<string, [string, string]> = {
+    'Appointment confirmed': ['الميعاد اتأكد', 'حجزك في قسم علاج الأسنان التحفظي اتأكد. تعالى قبل الميعاد بعشر دقايق ومعاك الكارنيه الجامعي.'],
+    'Identity verified': ['الهوية اتوثّقت', 'راجعنا البطاقة وحسابك بقى موثّق. تقدر تحجز وتفتح حالة.'],
+    'Case received': ['استلمنا حالتك', 'حالة «تسوس عميق · الضرس الأول العلوي يمين» مستنية طالب أسنان في قسم حشو العصب.'],
+    'Session 3 completed': ['الجلسة التالتة خلصت', 'اتسجل تنظيف وتسوية الجذور للربع السفلي يمين. افتح تقدّم العلاج تشوف الجدول.'],
+    'Payment pending verification': ['الدفع مستني مراجعة', 'دفعتك على فودافون كاش في قائمة المراجعة. هنبلغك أول ما الإدارة تأكدها.'],
+    'Treatment plan completed': ['خطة العلاج خلصت', 'التلات جلسات بتاعت حشو العصب خلصت. تقدر تقيّم الطالب دلوقتي.'],
+    'Treatment plan ready': ['خطة العلاج جاهزة', 'ياسمين حسام عملت خطة ست جلسات لحالة التقويم بتاعتك.'],
+    'Identity under review': ['الهوية تحت المراجعة', 'بياناتك اتبعتت ومستنية مراجعة الإدارة.'],
+    'Case assigned': ['الحالة اتعيّنت لك', 'حالة زحمة الأسنان الأمامية بقت حالتك. اعمل خطة العلاج قبل أول جلسة.'],
+    'Subscription renews in 14 days': ['اشتراكك بيتجدد بعد 14 يوم', 'اشتراكك شغّال لحد الشهر الجاي. جدّده قبل ما ينتهي عشان تفضل تختار حالات.'],
+    'New patient review': ['تقييم جديد من مريض', 'مريض قيّم جلستك 5 من 5. متوسط تقييمك اتحدّث.'],
+    'Free trial ends in 9 days': ['التجربة المجانية بتنتهي بعد 9 أيام', 'فعّل اشتراك مدفوع عشان تفضل تشوف وتختار حالات.'],
+    'Welcome to DentHub': ['أهلاً بيك في DentHub', 'حسابك الإكلينيكي جاهز. شوف الحالات المتاحة في جراحة الفم عشان تبدأ التدريب.'],
+    '3 payments awaiting verification': ['3 مدفوعات مستنية مراجعة', 'في تلات تحويلات في قائمة المراجعة، منهم خطتين تقويم.'],
+    '2 identities awaiting review': ['هويتين مستنيين مراجعة', 'دينا أيمن فاروق وعمر هشام البنا بعتوا بياناتهم.']
+  };
+  for (const [title, [titleAr, bodyAr]] of Object.entries(notificationAr)) {
+    await prisma.notification.updateMany({ where: { title }, data: { titleAr, bodyAr } });
+  }
+
   const counts = {
     users: await prisma.user.count(),
     sections: await prisma.section.count(),
