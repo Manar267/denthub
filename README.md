@@ -15,9 +15,9 @@ CSE251 Software Engineering, Faculty of Computer Science & Engineering, Academic
 | Student ID | Team member | Role | Subsystem |
 |---|---|---|---|
 | 24102668 | Mariam Ahmed Mansour Abdullah | Project Manager (team leader) | SS-03 Appointment Management |
+| 24100644 | Manar Samir Mohamed Rezk | Product Owner | SS-05 Treatment Progress |
 | 24100540 | Haneen Wael Abdelhamed | Scrum Master | SS-04 Patient Case Management |
 | 24100549 | Rodina Mahmoud Adel Ghanem | Developer | SS-01 User Management |
-| 24100644 | Manar Samir Mohamed Rezk | Product Owner | SS-05 Treatment Progress |
 | 24100499 | Adham Ahmed Abdelaliem | Developer | SS-06 Clinical Reports |
 | 24100586 | Omar Ahmed Othman Ahmed Hassan | Developer | SS-07 Student Performance |
 
