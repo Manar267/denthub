@@ -92,7 +92,7 @@ export default async function AppointmentsPage({
                         <div>
                           <p className="text-[15px] font-bold text-ink">{sectionName(a.slot.section)}</p>
                           <p className="mt-0.5 text-[12.5px] text-ink/55">
-                            {fmtDate(a.slot.startsAt)} · {fmtTime(a.slot.startsAt)} · {a.slot.durationMin} min
+                            {fmtDate(a.slot.startsAt)} · {fmtTime(a.slot.startsAt)} · {a.slot.durationMin} {t['book.min']}
                           </p>
                           <p className="mt-0.5 text-[12px] text-ink/45">
                             {slotRoom(a.slot)} {a.reason ? `· ${appointmentReason(a)}` : ''}

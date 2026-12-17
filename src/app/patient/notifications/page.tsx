@@ -5,6 +5,7 @@ import { markAllReadAction, markNotificationReadAction } from '@/lib/actions/pat
 import { Badge, Card, EmptyState, PageHeader } from '@/components/ui';
 import Icon from '@/components/Icon';
 import { notificationBody, notificationTitle, timeAgo } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,7 @@ export default async function NotificationsPage({
   searchParams: { filter?: string };
 }) {
   const user = await requireRole('PATIENT');
+  const { t } = getI18n();
   const filter = searchParams.filter === 'unread' ? 'unread' : 'all';
 
   const [notifications, unread] = await Promise.all([
@@ -37,13 +39,13 @@ export default async function NotificationsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Inbox"
-        title="Notifications"
-        subtitle="Booking confirmations, case updates and clinic messages. Marking a notification as read keeps the list short."
+        eyebrow={t['notif.eyebrow']}
+        title={t['notif.title']}
+        subtitle={t['notif.subtitle']}
         actions={
           unread > 0 ? (
             <form action={markAllReadAction}>
-              <button type="submit" className="pill-line">Mark all as read</button>
+              <button type="submit" className="pill-line">{t['notif.markAll']}</button>
             </form>
           ) : null
         }
@@ -54,13 +56,13 @@ export default async function NotificationsPage({
           href="/patient/notifications"
           className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold ${filter === 'all' ? 'bg-white text-actionDeep shadow-softer' : 'text-ink/55'}`}
         >
-          All ({notifications.length})
+          {t['notif.all']} ({notifications.length})
         </Link>
         <Link
           href="/patient/notifications?filter=unread"
           className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold ${filter === 'unread' ? 'bg-white text-actionDeep shadow-softer' : 'text-ink/55'}`}
         >
-          Unread ({unread})
+          {t['notif.unread']} ({unread})
         </Link>
       </div>
 
@@ -68,8 +70,8 @@ export default async function NotificationsPage({
         {notifications.length === 0 ? (
           <div className="p-6">
             <EmptyState
-              title={filter === 'unread' ? 'You are all caught up' : 'No notifications yet'}
-              body="Booking confirmations and case updates will land here."
+              title={filter === 'unread' ? t['notif.empty.unread'] : t['notif.empty.all']}
+              body={t['notif.empty.body']}
             />
           </div>
         ) : (
@@ -94,14 +96,14 @@ export default async function NotificationsPage({
                     <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink/35">{timeAgo(n.createdAt)}</span>
                     {n.link ? (
                       <Link href={n.link} className="text-[11.5px] font-semibold text-action">
-                        Open
+                        {t['notif.open']}
                       </Link>
                     ) : null}
                     {!n.isRead ? (
                       <form action={markNotificationReadAction}>
                         <input type="hidden" name="notificationId" value={n.id} />
                         <button type="submit" className="text-[11.5px] font-semibold text-ink/45 hover:text-action">
-                          Mark as read
+                          {t['notif.markRead']}
                         </button>
                       </form>
                     ) : null}
