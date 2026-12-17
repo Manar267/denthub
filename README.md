@@ -264,6 +264,7 @@ File names are stable across locales, so a page can be referenced by name in eit
 | `22-admin-payments.png` | Payment verification |
 | `23-admin-users.png` | Users and identity verification |
 | `24-admin-notifications.png` | Broadcast messaging |
+| `25-student-notifications.png` | Student notification inbox |
 
 Mobile captures of the responsive layout, at 390px and 768px, are in `docs/screenshots/mobile/`.
 

@@ -58,7 +58,9 @@ const PAGES = [
   { name: '21-admin-cases', path: '/admin/cases', role: 'admin' },
   { name: '22-admin-payments', path: '/admin/payments', role: 'admin' },
   { name: '23-admin-users', path: '/admin/users', role: 'admin' },
-  { name: '24-admin-notifications', path: '/admin/notifications', role: 'admin' }
+  { name: '24-admin-notifications', path: '/admin/notifications', role: 'admin' },
+
+  { name: '25-student-notifications', path: '/student/notifications', role: 'student' }
 ];
 
 const browser = await puppeteer.launch({
