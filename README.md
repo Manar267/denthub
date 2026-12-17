@@ -174,8 +174,14 @@ npx prisma migrate deploy
 ```
 
 The deployed build runs `prisma migrate deploy && next build`, so a deployment can never start
-against a schema it does not match. The committed history is: `init`, `arabic_clinical_copy`,
-`arabic_notifications`, `arabic_rooms_reasons`, `arabic_case_symptoms`.
+against a schema it does not match.
+
+`prisma/schema.prisma` is the source of truth for the database: every table, column, relation and
+index in PostgreSQL is defined there, and each migration under `prisma/migrations/` is generated
+from that file. Nothing in the database is created or altered by hand.
+
+The committed history is: `init`, `arabic_clinical_copy`, `arabic_notifications`,
+`arabic_rooms_reasons`, `arabic_case_symptoms`, `arabic_report_text`, `arabic_profile_free_text`.
 
 ## Progressive web app
 
@@ -196,12 +202,14 @@ against a schema it does not match. The committed history is: `init`, `arabic_cl
 
 ## Demo video
 
-A seven minute walkthrough of the three portals is served by the app:
+The submitted demo is a three minute walkthrough of the three portals, recorded in Arabic and
+served by the app:
 
-https://denthub-navy.vercel.app/video/denthub-demo.mp4
+https://denthub-navy.vercel.app/video/denthub-demo-ar.mp4
 
-The file is `public/video/denthub-demo.mp4`, 1080p H.264 with AAC audio, served as `video/mp4`
-with byte range support so it streams and seeks in the browser. No sign-in is needed.
+The Arabic cut runs 2:58. The file is `public/video/denthub-demo-ar.mp4`, 1080p H.264 with AAC
+audio, served as `video/mp4` with byte range support so it streams and seeks in the browser. No
+sign-in is needed.
 
 ## Clickable prototype
 
