@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0e2c50;
+  --action: #2e7bd6;
+  --tint: #eaf4ff;
+  --chip: #d6e9ff;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--ink);
+  font-feature-settings: 'ss01' on, 'cv01' on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.022em;
+  font-weight: 700;
+}
+
+::selection {
+  background: #d6e9ff;
+  color: #0e2c50;
+}
+
+/* ---------- tooth drift ---------- */
+@keyframes toothDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, -30px, 0) rotate(9deg);
+  }
+}
+@keyframes toothDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-16px, -22px, 0) rotate(-7deg);
+  }
+}
+.tooth-drift-a {
+  animation-name: toothDriftA;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.tooth-drift-b {
+  animation-name: toothDriftB;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooth-drift-a,
+  .tooth-drift-b {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl2 border border-line bg-white shadow-soft;
+  }
+  .card-flat {
+    @apply rounded-xl2 border border-line bg-white shadow-softer;
+  }
+  .label {
+    @apply mb-1.5 block text-[12.5px] font-semibold uppercase tracking-[0.08em] text-ink/55;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-softer outline-none transition placeholder:text-ink/30 focus:border-action focus:ring-4 focus:ring-action/10;
+  }
+  .textarea {
+    @apply input min-h-[104px] resize-y leading-relaxed;
+  }
+  .select {
+    @apply input appearance-none bg-[url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%230E2C50'%20stroke-width='2'%20stroke-linecap='round'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_1rem_center] bg-no-repeat pr-10;
+  }
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+  }
+  .pill-primary {
+    @apply pill bg-action text-white shadow-[0_10px_24px_rgba(46,123,214,.28)] hover:bg-actionDeep;
+  }
+  .pill-soft {
+    @apply pill bg-tint text-actionDeep hover:bg-chip;
+  }
+  .pill-line {
+    @apply pill border border-line bg-white text-ink hover:border-action/40 hover:text-actionDeep;
+  }
+  .pill-danger {
+    @apply pill bg-[#FBE3E6] text-[#9B3A46] hover:bg-[#F7D3D8];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-chip px-3 py-1 text-[12px] font-semibold text-actionDeep;
+  }
+  .table-wrap {
+    @apply overflow-hidden rounded-xl2 border border-line bg-white shadow-soft;
+  }
+  .tbl {
+    @apply w-full border-collapse text-left text-[14px];
+  }
+  .tbl thead th {
+    @apply bg-tint/70 px-5 py-3 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-ink/55;
+  }
+  .tbl tbody td {
+    @apply border-t border-line/80 px-5 py-3.5 align-middle text-ink/85;
+  }
+  .tbl tbody tr:hover {
+    @apply bg-tint/40;
+  }
+  .stat-value {
+    @apply text-[34px] font-bold leading-none tracking-[-0.03em] text-ink;
+  }
+  .link-soft {
+    @apply font-semibold text-action hover:text-actionDeep;
+  }
+}

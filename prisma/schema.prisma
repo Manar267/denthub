@@ -1,0 +1,347 @@
+// DentHub — Prisma schema
+// Derived from CSE251 PM1 (HF-01…HF-24, UC-01…UC-24) and PM2 (SS-01…SS-10, DFD data stores D1–D19).
+// Runs on PostgreSQL (Neon). The same schema also works on SQLite for a quick offline demo
+// by changing `provider` to "sqlite" and pointing DATABASE_URL at a file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// D1 User Profiles / D9 Sessions (SS-01 User Management)
+// ---------------------------------------------------------------------------
+model User {
+  id           String   @id @default(cuid())
+  role         String // PATIENT | STUDENT | ADMIN
+  fullName     String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  isActive     Boolean  @default(true)
+
+  patientProfile PatientProfile?
+  studentProfile StudentProfile?
+
+  appointments      Appointment[]   @relation("PatientAppointments")
+  supervisedVisits  Appointment[]   @relation("StudentAppointments")
+  cases             PatientCase[]   @relation("PatientCases")
+  reviewedCases     PatientCase[]   @relation("CaseReviewer")
+  assignments       CaseAssignment[]
+  plans             TreatmentPlan[]
+  sessions          TreatmentSession[]
+  reports           ClinicalReport[]
+  reviewsGiven      Review[]        @relation("ReviewAuthor")
+  reviewsReceived   Review[]        @relation("ReviewStudent")
+  notifications     Notification[]
+  payments          Payment[]
+  auditEvents       AuditLog[]      @relation("AuditActor")
+  verifiedPatients  PatientProfile[] @relation("IdentityVerifier")
+  verifiedPayments  Payment[]       @relation("PaymentVerifier")
+
+  @@index([role])
+}
+
+// D2 Medical Profiles (SS-02 Medical Records) + identity verification evidence (D8)
+model PatientProfile {
+  id               String    @id @default(cuid())
+  userId           String    @unique
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  nationalId       String?
+  dateOfBirth      DateTime?
+  gender           String?
+  address          String?
+  bloodType        String?
+  emergencyContact String?
+
+  chronicDiseases  String?
+  medications      String?
+  allergies        String?
+  symptoms         String?
+  dentalConcerns   String?
+
+  // UC-04 Verify Patient Identity — PENDING | VERIFIED | REJECTED
+  verificationStatus String  @default("PENDING")
+  identityDocType    String?
+  identityDocNumber  String?
+  identityNote       String?
+  verifiedAt         DateTime?
+  verifiedById       String?
+  verifiedBy         User?     @relation("IdentityVerifier", fields: [verifiedById], references: [id])
+
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([verificationStatus])
+}
+
+// D14 Student Profiles (SS-07 Student Performance) + subscription fields (SS-08)
+model StudentProfile {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  universityId    String    @unique
+  university      String    @default("Alamein International University")
+  academicYear    String?
+  sectionId       String?
+  section         Section?  @relation(fields: [sectionId], references: [id])
+
+  clinicalExperience String?
+  qualifications     String?
+
+  // HF-21 subscriptions: TRIAL | ACTIVE | EXPIRED
+  subscriptionStatus String   @default("TRIAL")
+  trialEndsAt        DateTime?
+  subscriptionEndsAt DateTime?
+
+  ratingSum       Int      @default(0)
+  ratingCount     Int      @default(0)
+  completedSessions Int    @default(0)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// D3 Sections & Bookings (SS-03 Appointment Management)
+model Section {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  description String?
+  capacity    Int      @default(10)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  slots       Slot[]
+  cases       PatientCase[]
+  students    StudentProfile[]
+}
+
+model Slot {
+  id         String    @id @default(cuid())
+  sectionId  String
+  section    Section   @relation(fields: [sectionId], references: [id])
+  startsAt   DateTime
+  durationMin Int      @default(30)
+  capacity   Int       @default(1)
+  booked     Int       @default(0)
+  room       String?
+  // OPEN | FULL | CANCELLED
+  status     String    @default("OPEN")
+
+  appointments Appointment[]
+
+  @@index([sectionId, startsAt])
+}
+
+model Appointment {
+  id         String    @id @default(cuid())
+  slotId     String
+  slot       Slot      @relation(fields: [slotId], references: [id])
+  patientId  String
+  patient    User      @relation("PatientAppointments", fields: [patientId], references: [id])
+  studentId  String?
+  student    User?     @relation("StudentAppointments", fields: [studentId], references: [id])
+
+  // BOOKED | CANCELLED | COMPLETED
+  status     String    @default("BOOKED")
+  reason     String?
+  bookedAt   DateTime  @default(now())
+  cancelledAt DateTime?
+  notes      String?
+
+  caseRecord PatientCase?
+
+  @@index([patientId, status])
+}
+
+// D5 Patient Cases (SS-04 Patient Case Management)
+model PatientCase {
+  id          String   @id @default(cuid())
+  patientId   String
+  patient     User     @relation("PatientCases", fields: [patientId], references: [id])
+  sectionId   String
+  section     Section  @relation(fields: [sectionId], references: [id])
+  appointmentId String? @unique
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
+
+  title       String
+  description String
+  symptoms    String?
+  // LOW | MEDIUM | HIGH
+  urgency     String   @default("MEDIUM")
+  // OPEN | ASSIGNED | IN_TREATMENT | COMPLETED | CLOSED
+  status      String   @default("OPEN")
+  imageCount  Int      @default(0)
+
+  reviewedById String?
+  reviewedBy   User?   @relation("CaseReviewer", fields: [reviewedById], references: [id])
+  reviewNote   String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assignment  CaseAssignment?
+  plan        TreatmentPlan?
+
+  @@index([status, sectionId])
+}
+
+// D6 Case Assignments (SS-04)
+model CaseAssignment {
+  id         String   @id @default(cuid())
+  caseId     String   @unique
+  case       PatientCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id])
+  // PENDING | ACTIVE | COMPLETED
+  status     String   @default("ACTIVE")
+  assignedAt DateTime @default(now())
+  completedAt DateTime?
+  note       String?
+
+  @@index([studentId, status])
+}
+
+// D11 Treatment Plans & Sessions (SS-05 Treatment Progress)
+model TreatmentPlan {
+  id               String   @id @default(cuid())
+  caseId           String   @unique
+  case             PatientCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  studentId        String
+  student          User     @relation(fields: [studentId], references: [id])
+
+  summary          String
+  expectedSessions Int      @default(4)
+  // PLANNED | ACTIVE | COMPLETED
+  status           String   @default("ACTIVE")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  sessions         TreatmentSession[]
+  payments         Payment[]
+}
+
+model TreatmentSession {
+  id          String   @id @default(cuid())
+  planId      String
+  plan        TreatmentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id])
+
+  sessionNumber Int
+  scheduledFor  DateTime?
+  completedAt   DateTime?
+  // PLANNED | COMPLETED
+  status        String   @default("PLANNED")
+  procedure     String
+  clinicalNotes String?
+  durationMin   Int      @default(45)
+  createdAt     DateTime @default(now())
+
+  report      ClinicalReport?
+  review      Review?
+
+  @@index([planId, sessionNumber])
+}
+
+// D13 Clinical Reports (SS-06 Clinical Reports)
+model ClinicalReport {
+  id         String   @id @default(cuid())
+  sessionId  String   @unique
+  session    TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id])
+
+  title      String
+  findings   String
+  diagnosis  String?
+  treatment  String?
+  recommendations String?
+  // DRAFT | SUBMITTED
+  status     String   @default("DRAFT")
+  submittedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([studentId, status])
+}
+
+// D7 Notifications (SS-03)
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  // BOOKING | APPOINTMENT | CASE | TREATMENT | REPORT | PAYMENT | SYSTEM
+  type      String   @default("SYSTEM")
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+}
+
+// D17 Payments (SS-08 Subscription & Payment Management)
+model Payment {
+  id          String   @id @default(cuid())
+  patientId   String
+  patient     User     @relation(fields: [patientId], references: [id])
+  planId      String?
+  plan        TreatmentPlan? @relation(fields: [planId], references: [id])
+
+  reference   String   @unique
+  amount      Float
+  currency    String   @default("EGP")
+  method      String   @default("INSTAPAY") // INSTAPAY | VODAFONE_CASH | CARD | CASH
+  // PENDING | VERIFIED | RELEASED | REJECTED
+  status      String   @default("PENDING")
+  commission  Float    @default(0)
+  note        String?
+
+  createdAt   DateTime @default(now())
+  verifiedAt  DateTime?
+  verifiedById String?
+  verifiedBy   User?   @relation("PaymentVerifier", fields: [verifiedById], references: [id])
+
+  @@index([status])
+}
+
+// D15 Reviews (SS-07 Student Performance — UC-19)
+model Review {
+  id        String   @id @default(cuid())
+  sessionId String   @unique
+  session   TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User     @relation("ReviewStudent", fields: [studentId], references: [id])
+  patientId String
+  patient   User     @relation("ReviewAuthor", fields: [patientId], references: [id])
+
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@index([studentId])
+}
+
+// D19 Account Audit Log (SS-01 / SS-10)
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation("AuditActor", fields: [actorId], references: [id])
+  action    String
+  entity    String?
+  entityId  String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
