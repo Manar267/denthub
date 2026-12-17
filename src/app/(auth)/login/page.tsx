@@ -5,11 +5,13 @@ import { getCurrentUser, homeFor } from '@/lib/auth';
 import ToothButton from '@/components/ToothButton';
 import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
+import LanguageSwitch from '@/components/LanguageSwitch';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
 const DEMO = [
-  { role: 'Patient', email: 'nourhan.khaled@gmail.com', note: 'verified · appointment booked' },
+  { role: 'Patient', email: 'youssef.tarek@gmail.com', note: 'in treatment · plan active' },
   { role: 'Dental student', email: 'yara.hossam@aiu.edu.eg', note: 'active case · trial' },
   { role: 'Administrator', email: 'admin@denthub.eg', note: 'full clinic access' }
 ];
@@ -19,6 +21,7 @@ export default async function LoginPage({
 }: {
   searchParams: { error?: string; next?: string };
 }) {
+  const { locale, t } = getI18n();
   const user = await getCurrentUser();
   if (user) redirect(homeFor(user.role));
 
@@ -32,9 +35,12 @@ export default async function LoginPage({
           <span className="text-[19px] font-bold tracking-[-0.03em] text-ink">DentHub</span>
         </Link>
 
-        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">Welcome back</h1>
+        <div className="mb-4 flex justify-end">
+          <LanguageSwitch locale={locale} label={t['app.language']} />
+        </div>
+        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">{t['auth.login.title']}</h1>
         <p className="mt-2 text-[14px] leading-relaxed text-ink/55">
-          Sign in to reach your clinic dashboard. You will land on the portal that matches your role.
+          {t['auth.login.subtitle']}
         </p>
 
         {searchParams.error ? (
@@ -46,24 +52,24 @@ export default async function LoginPage({
         <form action={loginAction} className="mt-7 space-y-4">
           <input type="hidden" name="next" value={searchParams.next ?? ''} />
           <div>
-            <label className="label" htmlFor="email">University or personal email</label>
+            <label className="label" htmlFor="email">{t['auth.login.email']}</label>
             <input id="email" name="email" type="email" required className="input" placeholder="you@example.com" autoComplete="email" />
           </div>
           <div>
-            <label className="label" htmlFor="password">Password</label>
+            <label className="label" htmlFor="password">{t['auth.login.password']}</label>
             <input id="password" name="password" type="password" required className="input" placeholder="••••••••" autoComplete="current-password" />
           </div>
           <div className="flex items-center justify-between pt-1">
             <label className="flex items-center gap-2 text-[12.5px] text-ink/55">
               <input type="checkbox" name="remember" defaultChecked className="h-4 w-4 rounded border-line text-action" />
-              Keep me signed in
+              {t['auth.login.remember']}
             </label>
-            <span className="text-[12.5px] font-semibold text-action">Forgot password?</span>
+            <span className="text-[12.5px] font-semibold text-action">{t['auth.login.forgot']}</span>
           </div>
           <div className="flex items-center gap-4 pt-3">
-            <ToothButton size="md">Sign in</ToothButton>
+            <ToothButton size="md">{t['auth.login.submit']}</ToothButton>
             <Link href="/register" className="text-[13px] font-semibold text-ink/55 hover:text-action">
-              Create an account
+              {t['auth.login.noAccount']}
             </Link>
           </div>
         </form>
@@ -73,9 +79,9 @@ export default async function LoginPage({
         <div className="absolute -right-12 -top-12 opacity-[0.13]">
           <ToothIcon size={240} fill="#2E7BD6" />
         </div>
-        <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">Demo accounts</p>
+        <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">{t['auth.login.demoTitle']}</p>
         <h2 className="mt-3 text-[22px] font-bold leading-snug tracking-[-0.02em] text-ink">
-          Every seeded account uses the password
+          {t['auth.login.demoPassword']}
           <span className="ml-1 rounded-lg bg-white px-2 py-0.5 font-mono text-[15px] text-actionDeep">denthub123</span>
         </h2>
         <div className="mt-6 space-y-2.5">
@@ -84,7 +90,7 @@ export default async function LoginPage({
               <div className="flex items-center justify-between">
                 <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-ink/45">{d.role}</p>
                 <span className="flex items-center gap-1 text-[11px] font-semibold text-successInk">
-                  <Icon name="check" size={11} /> ready
+                  <Icon name="check" size={11} /> {t['auth.login.ready']}
                 </span>
               </div>
               <p className="mt-1 text-[13.5px] font-semibold text-ink">{d.email}</p>
@@ -93,8 +99,7 @@ export default async function LoginPage({
           ))}
         </div>
         <p className="mt-6 text-[12px] leading-relaxed text-ink/50">
-          Sessions are signed cookies with a seven-day lifetime. Role checks run on the server for every page and
-          action, so a patient can never open a student or admin route.
+          {t['auth.login.sessionNote']}
         </p>
       </div>
     </div>
