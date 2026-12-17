@@ -11,7 +11,8 @@ const NAV = [
   { href: '/student/assignments', label: 'nav.assignments', icon: 'clipboard' },
   { href: '/student/sessions', label: 'nav.sessions', icon: 'plus' },
   { href: '/student/reports', label: 'nav.reports', icon: 'chart' },
-  { href: '/student/performance', label: 'nav.performance', icon: 'star' }
+  { href: '/student/performance', label: 'nav.performance', icon: 'star' },
+  { href: '/student/notifications', label: 'nav.notifications', icon: 'bell' }
 ];
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
@@ -19,13 +20,19 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const unread = await prisma.notification.count({ where: { userId: user.id, isRead: false } });
   const { t } = getI18n();
 
+  const nav = NAV.map((item) => ({
+    ...item,
+    label: t[item.label as keyof typeof t],
+    ...(item.href === '/student/notifications' && unread ? { badge: unread } : {})
+  }));
+
   return (
     <Shell
       user={{ fullName: user.fullName, email: user.email, role: user.role }}
       roleLabel={t['app.role.student']}
-      nav={NAV.map((item) => ({ ...item, label: t[item.label as keyof typeof t] }))}
+      nav={nav}
       root="/student"
-      notificationHref="/student"
+      notificationHref="/student/notifications"
       notificationCount={unread}
     >
       {children}

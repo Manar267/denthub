@@ -1190,7 +1190,7 @@ const ar: Record<Keys, string> = {
   'notif.subtitle': 'تأكيدات الحجز وتحديثات الحالة ورسايل العيادة. لما تقرا الإشعار بيتشال من القايمة.',
   'notif.markAll': 'اقرا الكل',
   'notif.all': 'الكل',
-  'notif.unread': 'مقروء',
+  'notif.unread': 'مش مقروء',
   'notif.empty.unread': 'قريت كل حاجة',
   'notif.empty.all': 'مفيش إشعارات لسه',
   'notif.empty.body': 'تأكيدات الحجز وتحديثات الحالة هتظهر هنا.',

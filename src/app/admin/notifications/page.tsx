@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { broadcastAction } from '@/lib/actions/admin';
+import { markAllReadAction, markNotificationReadAction } from '@/lib/actions/notifications';
 import { Badge, Banner, Card, CardTitle, PageHeader } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
@@ -17,10 +18,11 @@ export default async function AdminNotificationsPage({
   const admin = await requireRole('ADMIN');
   const { t } = getI18n();
 
-  const [recent, mine, counts] = await Promise.all([
+  const [recent, mine, counts, unreadMine] = await Promise.all([
     prisma.notification.findMany({ include: { user: true }, orderBy: { createdAt: 'desc' }, take: 14 }),
     prisma.notification.findMany({ where: { userId: admin.id }, orderBy: { createdAt: 'desc' }, take: 5 }),
-    prisma.user.groupBy({ by: ['role'], _count: true })
+    prisma.user.groupBy({ by: ['role'], _count: true }),
+    prisma.notification.count({ where: { userId: admin.id, isRead: false } })
   ]);
 
   const byRole = Object.fromEntries(counts.map((c) => [c.role, c._count]));
@@ -97,11 +99,35 @@ export default async function AdminNotificationsPage({
           </Card>
 
           <Card>
-            <CardTitle title={t['an.inbox']} hint={t['an.inboxHint']} />
+            <CardTitle
+              title={t['an.inbox']}
+              hint={t['an.inboxHint']}
+              action={
+                unreadMine > 0 ? (
+                  <form action={markAllReadAction}>
+                    <input type="hidden" name="redirectTo" value="/admin/notifications" />
+                    <button type="submit" className="text-[11.5px] font-semibold text-action hover:text-actionDeep">
+                      {t['notif.markAll']}
+                    </button>
+                  </form>
+                ) : null
+              }
+            />
             <div className="space-y-2.5">
               {mine.map((n) => (
-                <div key={n.id} className="rounded-2xl bg-tint/60 px-4 py-3">
-                  <p className="text-[12.5px] font-semibold text-ink">{notificationTitle(n)}</p>
+                <div key={n.id} className={`rounded-2xl px-4 py-3 ${n.isRead ? 'bg-tint/30' : 'bg-tint/70'}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-[12.5px] font-semibold text-ink">{notificationTitle(n)}</p>
+                    {n.isRead ? null : (
+                      <form action={markNotificationReadAction}>
+                        <input type="hidden" name="notificationId" value={n.id} />
+                        <input type="hidden" name="redirectTo" value="/admin/notifications" />
+                        <button type="submit" className="shrink-0 text-[10.5px] font-semibold text-ink/40 hover:text-action">
+                          {t['notif.markRead']}
+                        </button>
+                      </form>
+                    )}
+                  </div>
                   <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink/55">
                     {notificationBody(n)}
                   </p>

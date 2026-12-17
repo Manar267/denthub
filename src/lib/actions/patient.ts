@@ -143,19 +143,6 @@ export async function updateMedicalProfileAction(formData: FormData) {
   redirect('/patient/profile?ok=' + encodeURIComponent('Your medical profile is saved.'));
 }
 
-export async function markNotificationReadAction(formData: FormData) {
-  const user = await requireRole('PATIENT');
-  const id = String(formData.get('notificationId') ?? '');
-  await prisma.notification.updateMany({ where: { id, userId: user.id }, data: { isRead: true } });
-  revalidatePath('/patient/notifications');
-}
-
-export async function markAllReadAction() {
-  const user = await requireRole('PATIENT');
-  await prisma.notification.updateMany({ where: { userId: user.id, isRead: false }, data: { isRead: true } });
-  revalidatePath('/patient/notifications');
-}
-
 export async function submitReviewAction(formData: FormData) {
   const user = await requireRole('PATIENT');
   const sessionId = String(formData.get('sessionId') ?? '');
