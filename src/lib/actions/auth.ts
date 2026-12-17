@@ -72,10 +72,15 @@ export async function registerAction(formData: FormData) {
     data: {
       userId: user.id,
       title: 'Welcome to DentHub',
+      titleAr: 'أهلاً بيك في DentHub',
       body:
         role === 'PATIENT'
           ? 'Your account is created. An administrator will review your identity information before your first booking.'
           : 'Your account is created and your one-month free trial is active. You can start browsing cases.',
+      bodyAr:
+        role === 'PATIENT'
+          ? 'حسابك اتعمل. الإدارة هتراجع بيانات هويتك قبل أول حجز.'
+          : 'حسابك اتعمل وتجربتك المجانية لمدة شهر شغّالة. تقدر تبدأ تشوف الحالات.',
       type: 'SYSTEM',
       link: role === 'PATIENT' ? '/patient' : '/student'
     }

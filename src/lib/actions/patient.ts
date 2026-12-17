@@ -40,7 +40,9 @@ export async function bookAppointmentAction(formData: FormData) {
       data: {
         userId: user.id,
         title: 'Appointment confirmed',
+        titleAr: 'الميعاد اتأكد',
         body: `${slot.section.name} · ${slot.startsAt.toISOString().slice(0, 10)}. Bring your university ID to the clinic.`,
+        bodyAr: `${slot.section.nameAr ?? slot.section.name} · ${slot.startsAt.toISOString().slice(0, 10)}. متنساش تجيب كارنيه الجامعة معاك.`,
         type: 'BOOKING',
         link: '/patient/appointments'
       }
@@ -103,7 +105,9 @@ export async function cancelAppointmentAction(formData: FormData) {
       data: {
         userId: user.id,
         title: 'Appointment cancelled',
+        titleAr: 'الميعاد اتلغى',
         body: `Your booking in ${appointment.slot.section.name} has been cancelled and the slot released.`,
+        bodyAr: `حجزك في ${appointment.slot.section.nameAr ?? appointment.slot.section.name} اتلغى والميعاد رجع متاح.`,
         type: 'APPOINTMENT',
         link: '/patient/appointments'
       }
@@ -191,7 +195,9 @@ export async function submitReviewAction(formData: FormData) {
       data: {
         userId: session.studentId,
         title: 'New patient review',
+        titleAr: 'تقييم جديد من مريض',
         body: `A patient rated your session ${rating}/5. Your average rating has been recalculated.`,
+        bodyAr: `مريض قيّم جلستك ${rating}/5. متوسط تقييمك اتحدّث.`,
         type: 'REPORT',
         link: '/student/performance'
       }

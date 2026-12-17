@@ -84,7 +84,9 @@ export async function cancelSlotAction(formData: FormData) {
         data: {
           userId: appointment.patientId,
           title: 'Appointment cancelled by the clinic',
+          titleAr: 'العيادة لغت الميعاد',
           body: 'The clinic cancelled your slot. Please book a new appointment.',
+          bodyAr: 'العيادة لغت الميعاد ده. احجز ميعاد جديد من فضلك.',
           type: 'APPOINTMENT',
           link: '/patient/book'
         }
@@ -116,7 +118,9 @@ export async function verifyPaymentAction(formData: FormData) {
       data: {
         userId: payment.patientId,
         title: 'Payment could not be verified',
+        titleAr: 'الدفعة مااتأكدتش',
         body: `Reference ${payment.reference} was rejected. Please re-check the transfer and contact the clinic.`,
+        bodyAr: `رقم العملية ${payment.reference} اترفض. راجع التحويل وكلّم العيادة.`,
         type: 'PAYMENT',
         link: '/patient'
       }
@@ -134,7 +138,9 @@ export async function verifyPaymentAction(formData: FormData) {
     data: {
       userId: payment.patientId,
       title: 'Payment verified',
+      titleAr: 'الدفعة اتأكدت',
       body: `Reference ${payment.reference} for ${payment.amount} ${payment.currency} is verified.`,
+      bodyAr: `العملية ${payment.reference} بمبلغ ${payment.amount} ${payment.currency} اتأكدت.`,
       type: 'PAYMENT',
       link: '/patient'
     }
@@ -183,7 +189,9 @@ export async function assignCaseAction(formData: FormData) {
       data: {
         userId: studentId,
         title: 'A case was assigned to you',
+        titleAr: 'حالة اتسندت لك',
         body: `${target.title} (${target.section.name}) was assigned by the administrator.`,
+        bodyAr: `${target.titleAr ?? target.title} (${target.section.nameAr ?? target.section.name}) اتسندت لك من الإدارة.`,
         type: 'CASE',
         link: `/student/cases/${caseId}`
       }
@@ -192,7 +200,9 @@ export async function assignCaseAction(formData: FormData) {
       data: {
         userId: target.patientId,
         title: 'Your case is assigned',
+        titleAr: 'حالتك اتسندت',
         body: `"${target.title}" is now with a dental student in ${target.section.name}.`,
+        bodyAr: `"${target.titleAr ?? target.title}" بقت مع طالب أسنان في ${target.section.nameAr ?? target.section.name}.`,
         type: 'CASE',
         link: '/patient/progress'
       }
@@ -244,12 +254,20 @@ export async function verifyPatientAction(formData: FormData) {
     data: {
       userId: profile.userId,
       title: decision === 'VERIFIED' ? 'Identity verified' : decision === 'REJECTED' ? 'Identity rejected' : 'More evidence needed',
+      titleAr:
+        decision === 'VERIFIED' ? 'الهوية اتوثقت' : decision === 'REJECTED' ? 'الهوية اترفضت' : 'محتاجين بيانات إضافية',
       body:
         decision === 'VERIFIED'
           ? 'Your identity is verified. You can now book appointments and open cases.'
           : decision === 'REJECTED'
             ? `Your identity could not be verified. ${note || 'Please contact the clinic.'}`
             : `Please re-submit your identity evidence. ${note || ''}`.trim(),
+      bodyAr:
+        decision === 'VERIFIED'
+          ? 'هويتك اتوثقت. تقدر تحجز مواعيد وتفتح حالات.'
+          : decision === 'REJECTED'
+            ? `هويتك مااتوثقتش. ${note || 'كلّم العيادة من فضلك.'}`
+            : `ابعت بيانات هويتك تاني. ${note || ''}`.trim(),
       type: 'SYSTEM',
       link: '/patient/profile'
     }
@@ -280,7 +298,9 @@ export async function broadcastAction(formData: FormData) {
     data: recipients.map((r) => ({
       userId: r.id,
       title,
+      titleAr: title,
       body,
+      bodyAr: body,
       type: 'SYSTEM',
       link: audience === 'STUDENT' ? '/student' : audience === 'PATIENT' ? '/patient' : null
     }))

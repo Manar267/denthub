@@ -55,7 +55,9 @@ export async function selectCaseAction(formData: FormData) {
       data: {
         userId: user.id,
         title: 'Case assigned',
+        titleAr: 'حالة اتسندت لك',
         body: `${target.title} in ${target.section.name} is now your case. Build a treatment plan before the first session.`,
+        bodyAr: `${target.titleAr ?? target.title} في ${target.section.nameAr ?? target.section.name} بقت حالتك. اعمل خطة علاج قبل أول جلسة.`,
         type: 'CASE',
         link: `/student/cases/${caseId}`
       }
@@ -64,7 +66,9 @@ export async function selectCaseAction(formData: FormData) {
       data: {
         userId: target.patientId,
         title: 'A dental student took your case',
+        titleAr: 'طالب أسنان خد حالتك',
         body: `Your case "${target.title}" has been assigned to a dental student in ${target.section.name}.`,
+        bodyAr: `حالتك "${target.titleAr ?? target.title}" بقت مع طالب أسنان في ${target.section.nameAr ?? target.section.name}.`,
         type: 'CASE',
         link: '/patient/progress'
       }
@@ -101,7 +105,9 @@ export async function createPlanAction(formData: FormData) {
     data: {
       userId: assignment.case.patientId,
       title: 'Treatment plan ready',
+      titleAr: 'خطة العلاج جاهزة',
       body: `Your treatment plan for "${assignment.case.title}" has ${expectedSessions} planned sessions.`,
+      bodyAr: `خطة علاجك لحالة "${assignment.case.titleAr ?? assignment.case.title}" فيها ${expectedSessions} جلسة.`,
       type: 'TREATMENT',
       link: '/patient/progress'
     }
@@ -165,7 +171,9 @@ export async function logSessionAction(formData: FormData) {
       data: {
         userId: plan.case.patientId,
         title: `Session ${nextNumber} completed`,
+        titleAr: `الجلسة ${nextNumber} خلصت`,
         body: `${procedure} was recorded for your case "${plan.case.title}". Open your progress to see the updated timeline.`,
+        bodyAr: `${procedure} اتسجلت في حالتك "${plan.case.titleAr ?? plan.case.title}". افتح تقدّمك تشوف الجدول المحدّث.`,
         type: 'TREATMENT',
         link: '/patient/progress'
       }
