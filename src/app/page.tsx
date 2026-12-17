@@ -327,15 +327,6 @@ export default async function LandingPage() {
             </div>
             <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-ink/45">{t['landing.footer.body']}</p>
           </div>
-          <div className="text-[12px] leading-relaxed text-ink/45">
-            <p className="mb-1.5 font-bold uppercase tracking-[0.12em] text-ink/40">{t['landing.footer.team']}</p>
-            <p>Mariam Ahmed Mansour Abdullah · 24102668</p>
-            <p>Haneen Wael Abdelhamed · 24100540</p>
-            <p>Rodina Mahmoud Adel Ghanem · 24100549</p>
-            <p>Manar Samir Mohamed Rezk · 24100644</p>
-            <p>Adham Ahmed Abdelaliem · 24100499</p>
-            <p>Omar Ahmed Othman Ahmed Hassan · 24100586</p>
-          </div>
         </div>
       </footer>
     </div>
