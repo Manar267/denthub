@@ -26,7 +26,8 @@ const TITLES: Record<string, string> = {
   'Payment could not be verified': 'الدفعة مااتأكدتش',
   'Identity verified': 'الهوية اتوثقت',
   'Identity rejected': 'الهوية اترفضت',
-  'More evidence needed': 'محتاجين بيانات إضافية'
+  'More evidence needed': 'محتاجين بيانات إضافية',
+  'Next week slots are open': 'مواعيد الأسبوع الجاي متاحة'
 };
 
 function arabicTitle(title: string): string | null {
@@ -56,6 +57,10 @@ function arabicBody(row: Row): string {
 
   const session = body.match(/^(.*) was recorded for your case "(.*)"\. Open your progress to see the updated timeline\.$/);
   if (session) return `${session[1]} اتسجلت في حالتك "${session[2]}". افتح تقدّمك تشوف الجدول المحدّث.`;
+
+  if (title === 'Next week slots are open') {
+    return 'مواعيد جديدة في العيادة اتنزلت. احجز قبل الخميس.';
+  }
 
   const rating = body.match(/^A patient rated your session ([\d.]+)\/5\./);
   if (rating) return `مريض قيّم جلستك ${rating[1]}/5. متوسط تقييمك اتحدّث.`;
@@ -95,7 +100,7 @@ function arabicBody(row: Row): string {
 
 async function main() {
   const rows = await prisma.notification.findMany({
-    where: { titleAr: null },
+    where: { OR: [{ titleAr: null }, { titleAr: { equals: prisma.notification.fields.title } }] },
     select: { id: true, title: true, body: true }
   });
 
