@@ -7,6 +7,7 @@ import { Avatar } from '@/components/ui';
 import { fmtDate, fmtTime } from '@/lib/format';
 import Tooth3DLazy from '@/components/Tooth3DLazy';
 import LanguageSwitch from '@/components/LanguageSwitch';
+import ToothNotes from '@/components/ToothNotes';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -120,8 +121,22 @@ export default async function LandingPage() {
               <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">{t['landing.hero.panel']}</p>
               <span className="chip bg-white/80">{t['landing.hero.live']}</span>
             </div>
-            <Tooth3DLazy height={318} />
-            <p className="text-center text-[11px] font-medium text-ink/45">{t['landing.hero.hint']}</p>
+            <Tooth3DLazy height={286} />
+            <ToothNotes
+              notes={[
+                { label: t['notes.tip'], text: t['notes.1'] },
+                { label: t['notes.good'], text: t['notes.7'] },
+                { label: t['notes.calm'], text: t['notes.4'] },
+                { label: t['notes.tip'], text: t['notes.2'] },
+                { label: t['notes.good'], text: t['notes.8'] },
+                { label: t['notes.calm'], text: t['notes.5'] },
+                { label: t['notes.tip'], text: t['notes.3'] },
+                { label: t['notes.good'], text: t['notes.9'] },
+                { label: t['notes.calm'], text: t['notes.6'] },
+                { label: t['notes.tip'], text: t['notes.10'] }
+              ]}
+            />
+            <p className="mt-2 text-center text-[11px] font-medium text-ink/45">{t['landing.hero.hint']}</p>
           </div>
 
           <div className="relative mt-4 rounded-xl2 border border-line bg-white p-4 shadow-soft">

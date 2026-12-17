@@ -173,6 +173,19 @@ const en = {
   'landing.footer.body':
     'University dental healthcare coordination platform. CSE251 Software Engineering, Faculty of Computer Science & Engineering, Alamein International University.',
   'landing.footer.team': 'Project team',
+  'notes.tip': 'Tip',
+  'notes.good': 'Good to know',
+  'notes.calm': 'Don\'t worry',
+  'notes.1': 'Rinse with water after coffee or tea, it slows the staining down.',
+  'notes.2': 'Change your brush every three months, a frayed brush misses the gum line.',
+  'notes.3': 'Floss before you brush, so the fluoride reaches between the teeth.',
+  'notes.4': 'Most visits are a twenty-minute check and nothing more.',
+  'notes.5': 'Pain is usually the sign you waited, not the sign of the treatment.',
+  'notes.6': 'You can raise a hand at any moment during a session, we stop.',
+  'notes.7': 'Enamel is the hardest substance in your body.',
+  'notes.8': 'You spend about 38 days of your life brushing your teeth.',
+  'notes.9': 'A dry mouth at night is often just breathing through your mouth.',
+  'notes.10': 'Two minutes twice a day beats five minutes once.',
   'landing.sessions': 'sessions'
 } as const;
 
@@ -334,6 +347,19 @@ const ar: Record<Keys, string> = {
   'landing.cta.signIn': 'ادخل على DentHub',
   'landing.footer.body': 'منصة تنسيق رعاية أسنان جامعية. مشروع CSE251 هندسة البرمجيات، كلية علوم وهندسة الحاسب، جامعة العلمين الدولية.',
   'landing.footer.team': 'فريق المشروع',
+  'notes.tip': 'نصيحة',
+  'notes.good': 'معلومة',
+  'notes.calm': 'متقلقش',
+  'notes.1': 'اشطف بقى ميّة بعد القهوة أو الشاي، ده بيبطّأ تصبّغ الأسنان.',
+  'notes.2': 'غيّر الفرشة كل تلات شهور، الفرشة المتكسّرة مش بتنضّف عند اللثة.',
+  'notes.3': 'استخدم الخيط قبل ما تفرشي، عشان الفلورايد يوصل بين الأسنان.',
+  'notes.4': 'أغلب الزيارات كشف عشرين دقيقة وخلاص، مفيش حاجة تانية.',
+  'notes.5': 'الوجع غالباً معناه إنك استنيت، مش إن العلاج نفسه بيوجع.',
+  'notes.6': 'تقدر ترفع إيدك في أي لحظة أثناء الجلسة ونوقف.',
+  'notes.7': 'المينا أصلب مادة في جسمك.',
+  'notes.8': 'بتقضي حوالي 38 يوم من عمرك وأنت بتفرشي سنانك.',
+  'notes.9': 'جفاف بقّك بالليل غالباً سببه إنك بتتنفس من بقّك.',
+  'notes.10': 'دقيقتين مرتين في اليوم أحسن من خمس دقايق مرة واحدة.',
   'landing.sessions': 'جلسة'
 };
 
