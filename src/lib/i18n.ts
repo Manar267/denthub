@@ -278,6 +278,14 @@ const en = {
   'session.completedOn': 'completed {date}',
   'session.plannedOn': 'planned {date}',
   'patient.city': 'Alexandria',
+  'auth.register.p1': 'Fill in your medical profile and dental concerns',
+  'auth.register.p2': 'Book a clinic slot in any active section',
+  'auth.register.p3': 'Follow every session on a treatment timeline',
+  'auth.register.p4': 'Review your student after a completed session',
+  'auth.register.s1': 'Browse cases filtered by section and urgency',
+  'auth.register.s2': 'Select a case and build a treatment plan',
+  'auth.register.s3': 'Log sessions and submit clinical reports',
+  'auth.register.s4': 'Track your rating and monthly ranking',
   'landing.sessions': 'sessions'
 } as const;
 
@@ -544,6 +552,14 @@ const ar: Record<Keys, string> = {
   'session.completedOn': 'خلصت {date}',
   'session.plannedOn': 'مخططة {date}',
   'patient.city': 'الإسكندرية',
+  'auth.register.p1': 'كمّل ملفك الطبي واكتب مشكلة أسنانك',
+  'auth.register.p2': 'احجز ميعاد في أي قسم شغّال',
+  'auth.register.p3': 'تابع كل جلسة على جدول العلاج',
+  'auth.register.p4': 'قيّم الطالب بعد ما الجلسة تخلص',
+  'auth.register.s1': 'شوف الحالات حسب القسم والاستعجال',
+  'auth.register.s2': 'اختار حالة واعمل خطة العلاج',
+  'auth.register.s3': 'سجّل الجلسات وابعت التقارير',
+  'auth.register.s4': 'تابع تقييمك وترتيبك الشهري',
   'landing.sessions': 'جلسة'
 };
 

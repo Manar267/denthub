@@ -6,6 +6,8 @@ import { getCurrentUser, homeFor } from '@/lib/auth';
 import ToothButton from '@/components/ToothButton';
 import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
+import LanguageSwitch from '@/components/LanguageSwitch';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +16,7 @@ export default async function RegisterPage({
 }: {
   searchParams: { role?: string; error?: string; fullName?: string; email?: string };
 }) {
+  const { locale, t } = getI18n();
   const user = await getCurrentUser();
   if (user) redirect(homeFor(user.role));
 
@@ -29,16 +32,19 @@ export default async function RegisterPage({
           </span>
           <span className="text-[19px] font-bold tracking-[-0.03em] text-ink">DentHub</span>
         </Link>
-        <Link href="/login" className="text-[13px] font-semibold text-ink/55 hover:text-action">
-          Already registered? Sign in
-        </Link>
+        <div className="flex items-center gap-3">
+          <LanguageSwitch locale={locale} label={t['app.language']} />
+          <Link href="/login" className="text-[13px] font-semibold text-ink/55 hover:text-action">
+            {t['auth.register.signInLink']}
+          </Link>
+        </div>
       </header>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_.85fr]">
         <div className="mx-auto w-full max-w-[560px]">
-          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">Create your account</h1>
+          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">{t['auth.register.title']}</h1>
           <p className="mt-2 text-[14px] leading-relaxed text-ink/55">
-            Two account types register here. Administrators are created by the faculty, not through this form.
+            {t['auth.register.subtitle']}
           </p>
 
           <div className="mt-6 inline-flex rounded-full bg-tint p-1">
@@ -48,7 +54,7 @@ export default async function RegisterPage({
                 role === 'PATIENT' ? 'bg-white text-actionDeep shadow-softer' : 'text-ink/55'
               }`}
             >
-              I am a patient
+              {t['auth.register.patientTab']}
             </Link>
             <Link
               href="/register?role=STUDENT"
@@ -56,7 +62,7 @@ export default async function RegisterPage({
                 role === 'STUDENT' ? 'bg-white text-actionDeep shadow-softer' : 'text-ink/55'
               }`}
             >
-              I am a dental student
+              {t['auth.register.studentTab']}
             </Link>
           </div>
 
@@ -71,7 +77,7 @@ export default async function RegisterPage({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="label" htmlFor="fullName">Full name</label>
+                <label className="label" htmlFor="fullName">{t['auth.register.fullName']}</label>
                 <input
                   id="fullName"
                   name="fullName"
@@ -82,7 +88,7 @@ export default async function RegisterPage({
                 />
               </div>
               <div>
-                <label className="label" htmlFor="email">{role === 'STUDENT' ? 'University email' : 'Email'}</label>
+                <label className="label" htmlFor="email">{role === 'STUDENT' ? t['auth.register.uniEmail'] : t['auth.register.email']}</label>
                 <input
                   id="email"
                   name="email"
@@ -94,42 +100,40 @@ export default async function RegisterPage({
                 />
               </div>
               <div>
-                <label className="label" htmlFor="phone">Mobile number</label>
+                <label className="label" htmlFor="phone">{t['auth.register.phone']}</label>
                 <input id="phone" name="phone" className="input" placeholder="+20 1XX XXX XXXX" />
               </div>
               <div>
-                <label className="label" htmlFor="password">Password</label>
+                <label className="label" htmlFor="password">{t['auth.register.password']}</label>
                 <input id="password" name="password" type="password" required minLength={8} className="input" placeholder="At least 8 characters" />
               </div>
               <div>
-                <label className="label" htmlFor="confirm">Confirm password</label>
+                <label className="label" htmlFor="confirm">{t['auth.register.confirm']}</label>
                 <input id="confirm" name="confirm" type="password" required minLength={8} className="input" placeholder="Repeat the password" />
               </div>
 
               {role === 'PATIENT' ? (
                 <>
                   <div>
-                    <label className="label" htmlFor="nationalId">National ID</label>
+                    <label className="label" htmlFor="nationalId">{t['auth.register.nationalId']}</label>
                     <input id="nationalId" name="nationalId" className="input" placeholder="14 digits" inputMode="numeric" />
                   </div>
                   <div>
-                    <label className="label" htmlFor="dateOfBirth">Date of birth</label>
+                    <label className="label" htmlFor="dateOfBirth">{t['auth.register.dob']}</label>
                     <input id="dateOfBirth" name="dateOfBirth" type="date" className="input" />
                   </div>
                   <p className="sm:col-span-2 rounded-2xl bg-tint px-4 py-3 text-[12px] leading-relaxed text-ink/60">
-                    Your identity stays <strong className="font-semibold text-ink">pending</strong> until an administrator
-                    reviews your national ID. You can complete your medical profile while you wait, but booking opens
-                    only after verification.
+                    {t['auth.register.patientNote']}
                   </p>
                 </>
               ) : (
                 <>
                   <div>
-                    <label className="label" htmlFor="universityId">University ID</label>
+                    <label className="label" htmlFor="universityId">{t['auth.register.universityId']}</label>
                     <input id="universityId" name="universityId" required className="input" placeholder="20210XXX" inputMode="numeric" />
                   </div>
                   <div>
-                    <label className="label" htmlFor="academicYear">Academic year</label>
+                    <label className="label" htmlFor="academicYear">{t['auth.register.year']}</label>
                     <select id="academicYear" name="academicYear" className="select" defaultValue="Year 4">
                       <option>Year 3</option>
                       <option>Year 4</option>
@@ -138,9 +142,9 @@ export default async function RegisterPage({
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="label" htmlFor="sectionId">Clinical section</label>
+                    <label className="label" htmlFor="sectionId">{t['auth.register.section']}</label>
                     <select id="sectionId" name="sectionId" required className="select">
-                      <option value="">Choose the section you are rotating in</option>
+                      <option value="">{t['auth.register.sectionPlaceholder']}</option>
                       {sections.map((s) => (
                         <option key={s.id} value={s.id}>
                           {s.name} ({s.code})
@@ -149,8 +153,7 @@ export default async function RegisterPage({
                     </select>
                   </div>
                   <p className="sm:col-span-2 rounded-2xl bg-tint px-4 py-3 text-[12px] leading-relaxed text-ink/60">
-                    A one-month free trial starts immediately. After it ends, an active subscription is required before
-                    you can select patient cases.
+                    {t['auth.register.studentNote']}
                   </p>
                 </>
               )}
@@ -158,13 +161,13 @@ export default async function RegisterPage({
 
             <label className="flex items-start gap-2.5 pt-2 text-[12px] leading-relaxed text-ink/55">
               <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-line text-action" />
-              I accept the clinic data policy and the university&apos;s dental care consent terms.
+              {t['auth.register.consent']}
             </label>
 
             <div className="flex items-center gap-5 pt-2">
-              <ToothButton size="md">Create account</ToothButton>
+              <ToothButton size="md">{t['auth.register.submit']}</ToothButton>
               <Link href="/login" className="text-[13px] font-semibold text-ink/55 hover:text-action">
-                I already have an account
+                {t['auth.register.haveAccount']}
               </Link>
             </div>
           </form>
@@ -173,7 +176,7 @@ export default async function RegisterPage({
         <aside className="hidden lg:block">
           <div className="rounded-xl3 bg-tint p-7">
             <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-actionDeep/70">
-              {role === 'STUDENT' ? 'Student checklist' : 'Patient checklist'}
+              {role === 'STUDENT' ? t['auth.register.studentChecklist'] : t['auth.register.patientChecklist']}
             </p>
             <h2 className="mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">
               {role === 'STUDENT'
@@ -182,18 +185,8 @@ export default async function RegisterPage({
             </h2>
             <ul className="mt-5 space-y-3">
               {(role === 'STUDENT'
-                ? [
-                    'Browse cases filtered by section and urgency',
-                    'Select a case and build a treatment plan',
-                    'Log sessions and submit clinical reports',
-                    'Track your rating and monthly ranking'
-                  ]
-                : [
-                    'Fill in your medical profile and dental concerns',
-                    'Book a clinic slot in any active section',
-                    'Follow every session on a treatment timeline',
-                    'Review your student after a completed session'
-                  ]
+                ? [t['auth.register.s1'], t['auth.register.s2'], t['auth.register.s3'], t['auth.register.s4']]
+                : [t['auth.register.p1'], t['auth.register.p2'], t['auth.register.p3'], t['auth.register.p4']]
               ).map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink/65">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-successInk shadow-softer">
@@ -210,10 +203,10 @@ export default async function RegisterPage({
               <span className="text-action">
                 <ToothIcon size={14} />
               </span>
-              <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ink/40">Already have a demo account?</p>
+              <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-ink/40">{t['auth.register.demoTitle']}</p>
             </div>
             <p className="mt-2 text-[13px] leading-relaxed text-ink/60">
-              Every seeded account uses the password <span className="rounded bg-tint px-1.5 py-0.5 font-mono text-[12px] text-actionDeep">denthub123</span>.
+              {t['auth.register.demoBody']} <span className="rounded bg-tint px-1.5 py-0.5 font-mono text-[12px] text-actionDeep">denthub123</span>.
               Sign in as a patient, a dental student or the administrator to see all three portals.
             </p>
           </div>
