@@ -98,7 +98,7 @@ export default async function LandingPage() {
             <Link href="/login" className="pill-line px-6 py-3 text-[14px]">{t['landing.ctaSecondary']}</Link>
           </div>
 
-          <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+          <dl className="mt-10 grid max-w-lg grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
             {[
               { k: t['landing.stat.patients'], v: patientCount },
               { k: t['landing.stat.students'], v: studentCount },

@@ -227,7 +227,7 @@ export default async function BookPage({
                 </div>
                 <Badge tone="success">{t['book.available']}</Badge>
               </div>
-              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-white/70 pt-4">
+              <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/70 pt-4">
                 <div>
                   <dt className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['patient.room']}</dt>
                   <dd className="mt-1 text-[13px] font-semibold text-ink">{slotRoom(slot)}</dd>

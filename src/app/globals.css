@@ -27,6 +27,22 @@ h3,
 h4 {
   letter-spacing: -0.022em;
   font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+
+/* grid children may not blow out their track with wide tables or long words */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+/* bottom nav safe area */
+.safe-b {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-pb {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
 }
 
 ::selection {
@@ -73,10 +89,10 @@ h4 {
 
 @layer components {
   .card {
-    @apply rounded-xl2 border border-line bg-white shadow-soft;
+    @apply min-w-0 rounded-xl2 border border-line bg-white shadow-soft;
   }
   .card-flat {
-    @apply rounded-xl2 border border-line bg-white shadow-softer;
+    @apply min-w-0 rounded-xl2 border border-line bg-white shadow-softer;
   }
   .label {
     @apply mb-1.5 block text-[12.5px] font-semibold uppercase tracking-[0.08em] text-ink/55;
@@ -109,10 +125,11 @@ h4 {
     @apply inline-flex items-center gap-1.5 rounded-full bg-chip px-3 py-1 text-[12px] font-semibold text-actionDeep;
   }
   .table-wrap {
-    @apply overflow-hidden rounded-xl2 border border-line bg-white shadow-soft;
+    @apply overflow-x-auto overflow-y-hidden rounded-xl2 border border-line bg-white shadow-soft;
+    -webkit-overflow-scrolling: touch;
   }
   .tbl {
-    @apply w-full border-collapse text-left text-[14px];
+    @apply w-full min-w-[600px] border-collapse text-left text-[14px];
   }
   .tbl thead th {
     @apply bg-tint/70 px-5 py-3 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-ink/55;

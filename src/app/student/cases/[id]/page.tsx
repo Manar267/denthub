@@ -106,7 +106,7 @@ export default async function CaseDetailPage({
 
           <Card>
             <CardTitle title="Authorized medical information" hint="Shared with you because this case is in your section." />
-            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:grid-cols-3">
               <Meta label="Age" value={age ?? '—'} />
               <Meta label="Gender" value={medical?.gender ?? '—'} />
               <Meta label="Blood type" value={medical?.bloodType ?? '—'} />

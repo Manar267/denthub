@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
-import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
+import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge, label } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { academicYear, caseTitle, firstName, fmtDate, sectionCode } from '@/lib/format';
+import { academicYear, caseTitle, firstName, fmtDate, sectionCode, sectionName, sessionProcedure } from '@/lib/format';
 import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
@@ -113,12 +113,12 @@ export default async function StudentDashboard() {
                         <div>
                           <p className="text-[14.5px] font-bold text-ink">{caseTitle(a.case)}</p>
                           <p className="mt-0.5 text-[12px] text-ink/50">
-                            {a.case.patient.fullName} · {a.case.section.name}
+                            {a.case.patient.fullName} · {sectionName(a.case.section)}
                           </p>
                         </div>
                         <div className="flex shrink-0 gap-1.5">
                           <Badge tone={a.case.urgency === 'HIGH' ? 'danger' : a.case.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>
-                            {a.case.urgency.toLowerCase()}
+                            {label(a.case.urgency)}
                           </Badge>
                           <StatusBadge status={a.case.status} />
                         </div>
@@ -152,11 +152,11 @@ export default async function StudentDashboard() {
                   <div className="min-w-0">
                     <p className="truncate text-[13.5px] font-semibold text-ink">{caseTitle(c)}</p>
                     <p className="text-[11.5px] text-ink/45">
-                      {sectionCode(c.section)} · opened {fmtDate(c.createdAt)} · {c.imageCount} images
+                      {sectionCode(c.section)} · {t['sd.opened']} {fmtDate(c.createdAt)} · {c.imageCount} {t['sd.images']}
                     </p>
                   </div>
                   <Badge tone={c.urgency === 'HIGH' ? 'danger' : c.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>
-                    {c.urgency.toLowerCase()}
+                    {label(c.urgency)}
                   </Badge>
                 </Link>
               ))}
@@ -201,7 +201,7 @@ export default async function StudentDashboard() {
                     <StatusBadge status={r.status} />
                   </div>
                   <p className="mt-0.5 text-[11.5px] text-ink/45">
-                    {r.session.plan.case.title} · session {r.session.sessionNumber}
+                    {caseTitle(r.session.plan.case)} · {t['sd.session']} {r.session.sessionNumber} · {sessionProcedure(r.session)}
                   </p>
                 </div>
               ))}
@@ -214,7 +214,7 @@ export default async function StudentDashboard() {
             <dl className="space-y-3 text-[12.5px]">
               <div className="flex items-center justify-between">
                 <dt className="text-ink/50">{t['sd.section']}</dt>
-                <dd className="max-w-[60%] text-right font-semibold text-ink">{profile?.section?.name ?? '—'}</dd>
+                <dd className="max-w-[60%] text-right font-semibold text-ink">{profile?.section ? sectionName(profile.section) : '—'}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-ink/50">{t['sd.uniId']}</dt>

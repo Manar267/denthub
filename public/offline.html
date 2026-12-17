@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#EAF4FF" />
+    <title>مفيش إنترنت · DentHub</title>
+    <style>
+      :root { --ink: #0e2c50; --action: #2e7bd6; --tint: #eaf4ff; --line: #dce9f8; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #ffffff;
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: #fff;
+        padding: 34px 28px 30px;
+        text-align: center;
+        box-shadow: 0 14px 34px rgba(23, 72, 133, 0.1);
+      }
+      .mark {
+        width: 64px; height: 64px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 18px; background: var(--tint); color: var(--action);
+        box-shadow: 0 8px 20px rgba(23, 72, 133, 0.07);
+      }
+      .mark svg { width: 26px; height: 31px; }
+      h1 { font-size: 23px; line-height: 1.4; margin: 22px 0 0; letter-spacing: -0.02em; }
+      p { font-size: 14.5px; line-height: 1.75; color: rgba(14, 44, 80, 0.6); margin: 12px 0 0; }
+      p.ltr { direction: ltr; font-size: 13px; color: rgba(14, 44, 80, 0.42); margin-top: 8px; }
+      .actions { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; }
+      a {
+        display: block; text-decoration: none; border-radius: 16px;
+        padding: 13px 18px; font-size: 14px; font-weight: 600;
+      }
+      a.primary {
+        background: var(--action); color: #fff;
+        box-shadow: 0 10px 24px rgba(46, 123, 214, 0.28);
+      }
+      a.ghost { background: #fff; color: rgba(14, 44, 80, 0.7); border: 1px solid var(--line); }
+      .brand {
+        margin-top: 24px; font-size: 11.5px; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase; color: rgba(14, 44, 80, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M50 5.5c-11.6 0-18.4 5.6-26.6 5.6C13.6 11.1 5.5 19.4 5.5 33.2c0 12 6.1 19.9 9.2 32 2.9 11.3 4.9 29.4 8.9 42.9 2.1 7.1 9.4 7.6 11.4-.4 2.3-9.4 4.4-24.3 9.3-31.3 1.9-2.7 9.5-2.7 11.4 0 4.9 7 7 21.9 9.3 31.3 2 8 9.3 7.5 11.4.4 4-13.5 6-31.6 8.9-42.9 3.1-12.1 9.2-20 9.2-32 0-13.8-8.1-22.1-17.9-22.1-8.2 0-15-5.6-26.6-5.6Z" fill="currentColor" /></svg>
+      </span>
+      <h1>مفيش إنترنت دلوقتي</h1>
+      <p>الصفحة دي محتاجة اتصال. لمّا الشبكة ترجع، حدّث الصفحة وهتلاقي كل حاجة زي ما هي.</p>
+      <p class="ltr">You are offline. Reconnect and reload to continue.</p>
+      <div class="actions">
+        <a class="primary" href="/" onclick="location.reload(); return false;">حدّث الصفحة</a>
+        <a class="ghost" href="/">رجوع للرئيسية</a>
+      </div>
+      <div class="brand">DentHub</div>
+    </main>
+  </body>
+</html>

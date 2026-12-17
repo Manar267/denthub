@@ -183,7 +183,7 @@ export default async function PatientDashboard() {
         </div>
 
         <div className="space-y-5">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Stat label={t['patient.stat.appointments']} value={appointmentCount} icon="calendar" hint={t['patient.stat.booked']} />
             <Stat
               label={t['patient.stat.sessions']}

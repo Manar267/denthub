@@ -87,7 +87,7 @@ export default async function SectionsPage({
               <label className="label" htmlFor="name">Section name</label>
               <input id="name" name="name" required className="input" placeholder="Pediatric Dentistry" />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="label" htmlFor="code">Code</label>
                 <input id="code" name="code" required maxLength={6} className="input uppercase" placeholder="PEDO" />

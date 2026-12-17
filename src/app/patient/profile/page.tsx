@@ -43,7 +43,7 @@ export default async function MedicalProfilePage({
         <div className="space-y-5">
           <Card>
             <CardTitle title={t['prof.account']} action={profile ? <StatusBadge status={profile.verificationStatus} /> : null} />
-            <dl className="grid grid-cols-2 gap-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Meta label={t['prof.fullName']} value={user.fullName} />
               <Meta label={t['prof.patientId']} value={<span className="font-mono text-[12px]">{user.id.slice(-8).toUpperCase()}</span>} />
               <Meta label={t['prof.email']} value={<span className="text-[12.5px]">{user.email}</span>} />

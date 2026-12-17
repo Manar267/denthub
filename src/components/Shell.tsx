@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import NavLinks, { type NavItem } from './NavLinks';
+import MobileNav from './MobileNav';
 import { ToothIcon } from './ToothIcon';
 import { Avatar } from './ui';
 import { firstName, surname } from '@/lib/format';
@@ -104,23 +105,19 @@ export default function Shell({
               </div>
             </div>
           </div>
-          <div className="border-t border-line/70 px-3 py-2 lg:hidden">
-            <div className="flex gap-1 overflow-x-auto pb-1">
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="whitespace-nowrap rounded-full bg-tint/70 px-3 py-1.5 text-[12px] font-semibold text-ink/70"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1180px] px-5 pb-16 pt-8 sm:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1180px] px-4 pb-16 pt-6 sm:px-8 sm:pt-8 lg:pb-16">{children}</main>
       </div>
+
+      <MobileNav
+        items={nav}
+        root={root}
+        moreLabel={t['app.more']}
+        closeLabel={t['app.close']}
+        signOutLabel={t['app.signOut']}
+      />
+      <div className="h-[76px] lg:hidden" aria-hidden="true" />
     </div>
   );
 }

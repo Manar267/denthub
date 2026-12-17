@@ -100,7 +100,7 @@ export default async function SlotsPage({
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="label" htmlFor="date">Date</label>
                   <input id="date" name="date" type="date" required defaultValue={tomorrow} className="input" />

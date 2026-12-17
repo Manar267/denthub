@@ -116,7 +116,7 @@ export default async function CasesPage({
                 <h3 className="mt-3 text-[16.5px] font-bold leading-snug text-ink">{caseTitle(c)}</h3>
                 <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">{caseDescription(c)}</p>
 
-                <dl className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-tint/60 px-4 py-3 text-[11.5px]">
+                <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 rounded-2xl bg-tint/60 px-4 py-3 text-[11.5px]">
                   <div>
                     <dt className="text-ink/40">Patient</dt>
                     <dd className="mt-0.5 font-semibold text-ink">
