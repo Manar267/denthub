@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { assignCaseAction, closeCaseAction } from '@/lib/actions/admin';
 import { Badge, Banner, Card, CardTitle, PageHeader, StatusBadge } from '@/components/ui';
-import { fmtDate } from '@/lib/format';
+import { caseTitle, fmtDate, sectionCode } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,13 +62,13 @@ export default async function AdminCasesPage({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="chip">{c.section.code}</span>
+                  <span className="chip">{sectionCode(c.section)}</span>
                   <Badge tone={c.urgency === 'HIGH' ? 'danger' : c.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>
                     {c.urgency.toLowerCase()}
                   </Badge>
                   <StatusBadge status={c.status} />
                 </div>
-                <h3 className="mt-2 text-[15px] font-bold text-ink">{c.title}</h3>
+                <h3 className="mt-2 text-[15px] font-bold text-ink">{caseTitle(c)}</h3>
                 <p className="mt-0.5 text-[12px] text-ink/50">
                   {c.patient.fullName} · opened {fmtDate(c.createdAt)}
                   {c.assignment ? ` · ${c.assignment.student.fullName}` : ' · unassigned'}

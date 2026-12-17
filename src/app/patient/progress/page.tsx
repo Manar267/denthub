@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { submitReviewAction } from '@/lib/actions/patient';
 import { Banner, Badge, Card, CardTitle, EmptyState, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { fmtDate, sectionName } from '@/lib/format';
+import { caseDescription, caseTitle, fmtDate, sectionCode, sectionName, sessionProcedure } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,12 +61,12 @@ export default async function ProgressPage({
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="chip">{c.section.code}</span>
+                      <span className="chip">{sectionCode(c.section)}</span>
                       <StatusBadge status={c.status} />
                       {c.urgency === 'HIGH' ? <Badge tone="danger">High urgency</Badge> : null}
                     </div>
-                    <h2 className="mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">{c.title}</h2>
-                    <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink/55">{c.description}</p>
+                    <h2 className="mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">{caseTitle(c)}</h2>
+                    <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink/55">{caseDescription(c)}</p>
                     <p className="mt-2 text-[11.5px] text-ink/40">Opened {fmtDate(c.createdAt)} · {sectionName(c.section)}</p>
                   </div>
 
@@ -82,7 +82,7 @@ export default async function ProgressPage({
                   ) : (
                     <div className="rounded-2xl bg-[#FFF2DC] px-4 py-3">
                       <p className="text-[12px] font-semibold text-[#8A5A12]">Waiting for a dental student</p>
-                      <p className="mt-0.5 text-[11.5px] text-[#8A5A12]/70">Your case is visible in {c.section.code}</p>
+                      <p className="mt-0.5 text-[11.5px] text-[#8A5A12]/70">Your case is visible in {sectionCode(c.section)}</p>
                     </div>
                   )}
                 </div>
@@ -123,7 +123,7 @@ export default async function ProgressPage({
                             <div className="min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 py-3">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <p className="text-[13.5px] font-semibold text-ink">
-                                  Session {s.sessionNumber} · {s.procedure}
+                                  Session {s.sessionNumber} · {sessionProcedure(s)}
                                 </p>
                                 <StatusBadge status={s.status} />
                               </div>

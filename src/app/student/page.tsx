@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { fmtDate } from '@/lib/format';
+import { caseTitle, fmtDate, sectionCode } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -109,7 +109,7 @@ export default async function StudentDashboard() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-[14.5px] font-bold text-ink">{a.case.title}</p>
+                          <p className="text-[14.5px] font-bold text-ink">{caseTitle(a.case)}</p>
                           <p className="mt-0.5 text-[12px] text-ink/50">
                             {a.case.patient.fullName} · {a.case.section.name}
                           </p>
@@ -148,9 +148,9 @@ export default async function StudentDashboard() {
                   className="flex items-center justify-between gap-3 rounded-2xl border border-line px-4 py-3 transition hover:bg-tint/40"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[13.5px] font-semibold text-ink">{c.title}</p>
+                    <p className="truncate text-[13.5px] font-semibold text-ink">{caseTitle(c)}</p>
                     <p className="text-[11.5px] text-ink/45">
-                      {c.section.code} · opened {fmtDate(c.createdAt)} · {c.imageCount} images
+                      {sectionCode(c.section)} · opened {fmtDate(c.createdAt)} · {c.imageCount} images
                     </p>
                   </div>
                   <Badge tone={c.urgency === 'HIGH' ? 'danger' : c.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>

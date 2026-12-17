@@ -48,6 +48,18 @@ export function fmtMoney(n: number | null | undefined, currency = 'EGP'): string
   return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(n)} ${label}`;
 }
 
+const SECTION_CODE_AR: Record<string, string> = {
+  CONS: 'تحفظي',
+  SURG: 'جراحة',
+  ORTH: 'تقويم',
+  PERIO: 'لثة'
+};
+
+/** Section short label: the Latin code in English, a short Arabic label in Arabic. */
+export function sectionCode(section: { code: string }): string {
+  return getLocale() === 'ar' ? SECTION_CODE_AR[section.code] ?? '' : section.code;
+}
+
 /** Section name in the active locale, falling back to the English one. */
 export function sectionName(section: { name: string; nameAr?: string | null }): string {
   return getLocale() === 'ar' && section.nameAr ? section.nameAr : section.name;
@@ -94,4 +106,17 @@ export function surname(name: string): string {
   const parts = name.trim().split(/\s+/);
   const withoutTitle = /^(dr|prof|professor|mr|mrs|ms)\.?$/i.test(parts[0] ?? '') ? parts.slice(1) : parts;
   return withoutTitle[withoutTitle.length - 1] ?? name;
+}
+
+/** Clinical copy authored in the database, in the active locale. */
+export function caseTitle(c: { title: string; titleAr?: string | null }): string {
+  return getLocale() === 'ar' && c.titleAr ? c.titleAr : c.title;
+}
+
+export function caseDescription(c: { description: string; descriptionAr?: string | null }): string {
+  return getLocale() === 'ar' && c.descriptionAr ? c.descriptionAr : c.description;
+}
+
+export function sessionProcedure(s: { procedure: string; procedureAr?: string | null }): string {
+  return getLocale() === 'ar' && s.procedureAr ? s.procedureAr : s.procedure;
 }

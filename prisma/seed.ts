@@ -470,8 +470,11 @@ async function main() {
       sectionId: cons.id,
       appointmentId: apptNourhan.id,
       title: 'Deep caries · upper right first molar',
+      titleAr: 'تسوس عميق · الضرس الأول العلوي يمين',
       description:
         'Patient reports sharp pain on cold drinks for three weeks. Clinical examination shows a deep occlusal carious lesion on tooth 16 with no signs of pulpal exposure.',
+descriptionAr:
+        'المريضة بتشتكي من وجع حاد مع المشروبات الباردة من تلات أسابيع. الكشف بيبيّن تسوس عميق في الضرس 16 من غير أي علامة على انفتاح العصب.',
       symptoms: 'Sharp pain on cold drinks, no spontaneous night pain',
       urgency: 'HIGH',
       status: 'OPEN',
@@ -485,8 +488,11 @@ async function main() {
       patientId: patients[1].id,
       sectionId: surg.id,
       title: 'Impacted lower third molar',
+      titleAr: 'ضرس عقل سفلي مدفون',
       description:
         'Partially erupted tooth 38 with pericoronitis. Patient has controlled type 2 diabetes, so a morning appointment and antibiotic cover are recommended.',
+descriptionAr:
+        'الضرس 38 طالع جزء منه وفي التهاب حول التاج. المريض عنده سكر نوع تاني متحكم فيه، فالأفضل ميعاد الصبح وتغطية بمضاد حيوي.',
       symptoms: 'Swelling, jaw stiffness, difficulty opening fully',
       urgency: 'MEDIUM',
       status: 'OPEN',
@@ -500,8 +506,11 @@ async function main() {
       patientId: patients[5].id,
       sectionId: surg.id,
       title: 'Fractured upper central incisor',
+      titleAr: 'كسر في الضرس الأمامي العلوي',
       description:
         'Ellis class II fracture of tooth 11 after a sports injury. No mobility, pulp appears vital. Composite build-up planned after radiographic assessment.',
+descriptionAr:
+        'كسر من الدرجة التانية في الضرس 11 بعد إصابة في الملعب. مفيش حركة وال عصب سليم. هنعمل بناء بالكومبوزيت بعد الأشعة.',
       symptoms: 'Sensitivity to air, chipped enamel',
       urgency: 'HIGH',
       status: 'OPEN',
@@ -515,8 +524,11 @@ async function main() {
       patientId: patients[2].id,
       sectionId: orth.id,
       title: 'Crowding of the upper anterior teeth',
+      titleAr: 'زحمة في الأسنان الأمامية العلوية',
       description:
         'Moderate anterior crowding with 4 mm space deficiency. Fixed appliance treatment planned over six visits with monthly activation.',
+descriptionAr:
+        'زحمة متوسطة في الأسنان الأمامية بنقص مساحة 4 مم. التقويم الثابت مخطط على ست زيارات بتنشيط شهري.',
       symptoms: 'Difficulty cleaning between crowded teeth',
       urgency: 'LOW',
       status: 'ASSIGNED',
@@ -530,8 +542,11 @@ async function main() {
       patientId: patients[3].id,
       sectionId: perio.id,
       title: 'Chronic generalised gingivitis',
+      titleAr: 'التهاب لثة مزمن منتشر',
       description:
         'Generalised marginal gingival inflammation with bleeding on probing in all sextants. Full-mouth scaling and oral hygiene instruction planned over five sessions.',
+descriptionAr:
+        'التهاب في اللثة على كل الأسنان مع نزيف عند السبر. الخطة تنظيف كامل للفم وتعليم العناية بالفم على خمس جلسات.',
       symptoms: 'Bleeding on brushing, bad breath',
       urgency: 'MEDIUM',
       status: 'IN_TREATMENT',
@@ -546,8 +561,11 @@ async function main() {
       sectionId: cons.id,
       appointmentId: apptMariam.id,
       title: 'Irreversible pulpitis · root canal treatment',
+      titleAr: 'التهاب عصب · حشو عصب',
       description:
         'Lower right first molar with irreversible pulpitis confirmed by cold test. Three-visit root canal treatment completed with a composite coronal restoration.',
+descriptionAr:
+        'الضرس 46 عنده التهاب عصب مؤكد باختبار البرودة. حشو العصب خلص على تلات زيارات مع حشوة كومبوزيت.',
       symptoms: 'Severe night pain, lingering response to cold',
       urgency: 'HIGH',
       status: 'COMPLETED',
@@ -562,8 +580,11 @@ async function main() {
       patientId: patients[6].id,
       sectionId: cons.id,
       title: 'Missing lower first molar · bridge assessment',
+      titleAr: 'ضرس مفقود · تقييم كوبري',
       description:
         'Tooth 36 extracted two years ago. Patient prefers a fixed option. Three-unit bridge planned, with abutment preparation over three visits.',
+descriptionAr:
+        'الضرس 36 اتخلع من سنتين. المريضة بتفضّل حل ثابت. كوبري تلات وحدات على تلات زيارات.',
       symptoms: 'Chewing on one side only',
       urgency: 'LOW',
       status: 'ASSIGNED',
@@ -577,8 +598,11 @@ async function main() {
       patientId: patients[8].id,
       sectionId: orth.id,
       title: 'Mild anterior spacing · clear aligner consult',
+      titleAr: 'فراغات بسيطة · استشارة تقويم شفاف',
       description:
         '2 mm generalised spacing in the upper arch. Clear aligner treatment completed over two visits; retention phase started.',
+descriptionAr:
+        'فراغات 2 مم في الفك العلوي. التقويم الشفاف خلص على زيارتين وبدأت مرحلة التثبيت.',
       symptoms: 'Gaps between upper front teeth',
       urgency: 'LOW',
       status: 'CLOSED',

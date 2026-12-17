@@ -6,7 +6,7 @@ import { selectCaseAction } from '@/lib/actions/student';
 import { Badge, Banner, Card, CardTitle, Meta, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { fmtDate, sectionName } from '@/lib/format';
+import { caseDescription, caseTitle, fmtDate, sectionCode, sectionName } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,8 +47,8 @@ export default async function CaseDetailPage({
   return (
     <>
       <PageHeader
-        eyebrow={`${record.section.code} · case ${record.id.slice(-6).toUpperCase()}`}
-        title={record.title}
+        eyebrow={`${sectionCode(record.section)} · case ${record.id.slice(-6).toUpperCase()}`}
+        title={caseTitle(record)}
         subtitle={`Opened ${fmtDate(record.createdAt)} · ${sectionName(record.section)}`}
         actions={<Link href="/student/cases" className="pill-line">Back to cases</Link>}
       />
@@ -70,7 +70,7 @@ export default async function CaseDetailPage({
                 </div>
               }
             />
-            <p className="text-[14px] leading-relaxed text-ink/70">{record.description}</p>
+            <p className="text-[14px] leading-relaxed text-ink/70">{caseDescription(record)}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-tint/70 px-4 py-3">

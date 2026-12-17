@@ -4,7 +4,7 @@ import ToothButton from '@/components/ToothButton';
 import { ToothIcon } from '@/components/ToothIcon';
 import Icon from '@/components/Icon';
 import { Avatar } from '@/components/ui';
-import { fmtDate, fmtTime, sectionName } from '@/lib/format';
+import { fmtDate, fmtTime, sectionCode, sectionName } from '@/lib/format';
 import Tooth3DLazy from '@/components/Tooth3DLazy';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import ToothNotes from '@/components/ToothNotes';
@@ -152,7 +152,7 @@ export default async function LandingPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-semibold text-ink">
-                      {slot.section.code} · {sectionName(slot.section)}
+                      {sectionCode(slot.section)} · {sectionName(slot.section)}
                     </p>
                     <p className="text-[11px] text-ink/45">
                       {fmtDate(slot.startsAt)} · {fmtTime(slot.startsAt)}

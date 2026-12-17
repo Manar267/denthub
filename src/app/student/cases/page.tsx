@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { Badge, Card, EmptyState, PageHeader } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { fmtDate } from '@/lib/format';
+import { caseDescription, caseTitle, fmtDate, sectionCode } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,7 +105,7 @@ export default async function CasesPage({
               <article key={c.id} className="card flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="chip">{c.section.code}</span>
+                    <span className="chip">{sectionCode(c.section)}</span>
                     <Badge tone={c.urgency === 'HIGH' ? 'danger' : c.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>
                       {c.urgency.toLowerCase()} urgency
                     </Badge>
@@ -113,8 +113,8 @@ export default async function CasesPage({
                   <span className="text-[11px] text-ink/40">{fmtDate(c.createdAt)}</span>
                 </div>
 
-                <h3 className="mt-3 text-[16.5px] font-bold leading-snug text-ink">{c.title}</h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">{c.description}</p>
+                <h3 className="mt-3 text-[16.5px] font-bold leading-snug text-ink">{caseTitle(c)}</h3>
+                <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-relaxed text-ink/55">{caseDescription(c)}</p>
 
                 <dl className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-tint/60 px-4 py-3 text-[11.5px]">
                   <div>

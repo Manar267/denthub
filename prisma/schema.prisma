@@ -176,7 +176,9 @@ model PatientCase {
   appointment Appointment? @relation(fields: [appointmentId], references: [id])
 
   title       String
+  titleAr     String?
   description String
+  descriptionAr String?
   symptoms    String?
   // LOW | MEDIUM | HIGH
   urgency     String   @default("MEDIUM")
@@ -245,6 +247,7 @@ model TreatmentSession {
   // PLANNED | COMPLETED
   status        String   @default("PLANNED")
   procedure     String
+  procedureAr   String?
   clinicalNotes String?
   durationMin   Int      @default(45)
   createdAt     DateTime @default(now())
