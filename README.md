@@ -194,6 +194,15 @@ against a schema it does not match. The committed history is: `init`, `arabic_cl
 - Arabic headings wrap instead of overflowing, and the bottom bar respects the safe area on notched phones
 - `scripts/check-mobile.mjs` walks every route at 390px and 768px, fails on any element that exceeds the viewport, and verifies the manifest, the icons, the service worker and the offline fallback
 
+## Demo video
+
+A seven minute walkthrough of the three portals is served by the app:
+
+https://denthub-navy.vercel.app/video/denthub-demo.mp4
+
+The file is `public/video/denthub-demo.mp4`, 1080p H.264 with AAC audio, served as `video/mp4`
+with byte range support so it streams and seeks in the browser. No sign-in is needed.
+
 ## Clickable prototype
 
 A standalone clickable prototype of all 25 screens ships with the project and is served by the
