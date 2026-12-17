@@ -496,6 +496,7 @@ async function main() {
 descriptionAr:
         'المريضة بتشتكي من وجع حاد مع المشروبات الباردة من تلات أسابيع. الكشف بيبيّن تسوس عميق في الضرس 16 من غير أي علامة على انفتاح العصب.',
       symptoms: 'Sharp pain on cold drinks, no spontaneous night pain',
+      symptomsAr: 'وجع حاد مع المشروبات الباردة، ومفيش وجع تلقائي بالليل',
       urgency: 'HIGH',
       status: 'OPEN',
       imageCount: 2,
@@ -514,6 +515,7 @@ descriptionAr:
 descriptionAr:
         'الضرس 38 طالع جزء منه وفي التهاب حول التاج. المريض عنده سكر نوع تاني متحكم فيه، فالأفضل ميعاد الصبح وتغطية بمضاد حيوي.',
       symptoms: 'Swelling, jaw stiffness, difficulty opening fully',
+      symptomsAr: 'تورم وتيبس في الفك وصعوبة في فتح الفم لآخره',
       urgency: 'MEDIUM',
       status: 'OPEN',
       imageCount: 1,
@@ -532,6 +534,7 @@ descriptionAr:
 descriptionAr:
         'كسر من الدرجة التانية في الضرس 11 بعد إصابة في الملعب. مفيش حركة وال عصب سليم. هنعمل بناء بالكومبوزيت بعد الأشعة.',
       symptoms: 'Sensitivity to air, chipped enamel',
+      symptomsAr: 'حساسية للهوا وكسر في مينا الضرس',
       urgency: 'HIGH',
       status: 'OPEN',
       imageCount: 3,
@@ -550,6 +553,7 @@ descriptionAr:
 descriptionAr:
         'زحمة متوسطة في الأسنان الأمامية بنقص مساحة 4 مم. التقويم الثابت مخطط على ست زيارات بتنشيط شهري.',
       symptoms: 'Difficulty cleaning between crowded teeth',
+      symptomsAr: 'صعوبة في تنضيف ما بين الأسنان المزنوقة',
       urgency: 'LOW',
       status: 'ASSIGNED',
       imageCount: 2,
@@ -568,6 +572,7 @@ descriptionAr:
 descriptionAr:
         'التهاب في اللثة على كل الأسنان مع نزيف عند السبر. الخطة تنظيف كامل للفم وتعليم العناية بالفم على خمس جلسات.',
       symptoms: 'Bleeding on brushing, bad breath',
+      symptomsAr: 'نزيف وقت الفرشة ورِيحة مش حلوة في النفس',
       urgency: 'MEDIUM',
       status: 'IN_TREATMENT',
       imageCount: 1,
@@ -587,6 +592,7 @@ descriptionAr:
 descriptionAr:
         'الضرس 46 عنده التهاب عصب مؤكد باختبار البرودة. حشو العصب خلص على تلات زيارات مع حشوة كومبوزيت.',
       symptoms: 'Severe night pain, lingering response to cold',
+      symptomsAr: 'وجع شديد بالليل والألم بيفضل بعد البارد',
       urgency: 'HIGH',
       status: 'COMPLETED',
       imageCount: 4,
@@ -606,6 +612,7 @@ descriptionAr:
 descriptionAr:
         'الضرس 36 اتخلع من سنتين. المريضة بتفضّل حل ثابت. كوبري تلات وحدات على تلات زيارات.',
       symptoms: 'Chewing on one side only',
+      symptomsAr: 'بيمضغ على ناحية واحدة بس',
       urgency: 'LOW',
       status: 'ASSIGNED',
       imageCount: 1,
@@ -624,6 +631,7 @@ descriptionAr:
 descriptionAr:
         'فراغات 2 مم في الفك العلوي. التقويم الشفاف خلص على زيارتين وبدأت مرحلة التثبيت.',
       symptoms: 'Gaps between upper front teeth',
+      symptomsAr: 'فراغات بين الأسنان الأمامية العلوية',
       urgency: 'LOW',
       status: 'CLOSED',
       imageCount: 2,

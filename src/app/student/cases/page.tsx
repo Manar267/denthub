@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
-import { Badge, Card, EmptyState, PageHeader } from '@/components/ui';
+import { Badge, Card, EmptyState, PageHeader, label } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { caseDescription, caseTitle, fmtDate, sectionCode } from '@/lib/format';
+import { caseDescription, caseSymptoms, caseTitle, fmtDate, sectionCode, sectionName } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,7 @@ export default async function CasesPage({
 }) {
   const user = await requireRole('STUDENT');
   const profile = user.studentProfile;
+  const { t } = getI18n();
 
   const sections = await prisma.section.findMany({ where: { isActive: true }, orderBy: { name: 'asc' } });
   const sectionFilter = searchParams.section && searchParams.section !== 'all' ? searchParams.section : undefined;
@@ -59,31 +61,31 @@ export default async function CasesPage({
   return (
     <>
       <PageHeader
-        eyebrow="Case browsing"
-        title="Available patient cases"
-        subtitle="Cases are listed only while they are open. Selecting one creates the assignment immediately and locks it for other students."
+        eyebrow={t['sc.eyebrow']}
+        title={t['sc.title']}
+        subtitle={t['sc.subtitle']}
         actions={
           <span className="pill-line">
-            <Icon name="filter" size={14} /> {sorted.length} cases
+            <Icon name="filter" size={14} /> {t['sc.count'].replace('{n}', String(sorted.length))}
           </span>
         }
       />
 
       <div className="mb-5 space-y-3 rounded-xl2 border border-line bg-white p-4 shadow-softer">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Section</span>
-          {chip('All sections', base({ section: 'all' }), !sectionFilter)}
+          <span className="me-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sc.section']}</span>
+          {chip(t['sc.allSections'], base({ section: 'all' }), !sectionFilter)}
           {sections.map((s) => chip(s.code, base({ section: s.id }), sectionFilter === s.id))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Urgency</span>
-          {chip('Any', base({ urgency: 'all' }), !urgencyFilter)}
+          <span className="me-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sc.urgency']}</span>
+          {chip(t['sc.any'], base({ urgency: 'all' }), !urgencyFilter)}
           {['HIGH', 'MEDIUM', 'LOW'].map((u) =>
-            chip(u.toLowerCase(), base({ urgency: u }), urgencyFilter === u)
+            chip(label(u), base({ urgency: u }), urgencyFilter === u)
           )}
           {profile?.section ? (
-            <span className="ml-auto text-[11.5px] text-ink/40">
-              Your rotation: <span className="font-semibold text-ink/60">{profile.section.name}</span>
+            <span className="ms-auto text-[11.5px] text-ink/40">
+              {t['sc.rotation']} <span className="font-semibold text-ink/60">{sectionName(profile.section)}</span>
             </span>
           ) : null}
         </div>
@@ -91,9 +93,9 @@ export default async function CasesPage({
 
       {sorted.length === 0 ? (
         <EmptyState
-          title="No cases match this filter"
-          body="Every matching case is already assigned. Clear the filters or check back after the clinic opens new cases."
-          action={<Link href="/student/cases?section=all&urgency=all" className="pill-soft">Clear filters</Link>}
+          title={t['sc.emptyTitle']}
+          body={t['sc.emptyBody']}
+          action={<Link href="/student/cases?section=all&urgency=all" className="pill-soft">{t['sc.clear']}</Link>}
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -107,7 +109,7 @@ export default async function CasesPage({
                   <div className="flex items-center gap-2">
                     <span className="chip">{sectionCode(c.section)}</span>
                     <Badge tone={c.urgency === 'HIGH' ? 'danger' : c.urgency === 'MEDIUM' ? 'warn' : 'neutral'}>
-                      {c.urgency.toLowerCase()} urgency
+                      {t['sc.priority'].replace('{level}', label(c.urgency))}
                     </Badge>
                   </div>
                   <span className="text-[11px] text-ink/40">{fmtDate(c.createdAt)}</span>
@@ -118,25 +120,25 @@ export default async function CasesPage({
 
                 <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 rounded-2xl bg-tint/60 px-4 py-3 text-[11.5px]">
                   <div>
-                    <dt className="text-ink/40">Patient</dt>
+                    <dt className="text-ink/40">{t['sc.patient']}</dt>
                     <dd className="mt-0.5 font-semibold text-ink">
                       {c.patient.fullName.split(' ')[0]} {c.patient.fullName.split(' ')[1]?.[0]}.
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-ink/40">Age</dt>
+                    <dt className="text-ink/40">{t['sc.age']}</dt>
                     <dd className="mt-0.5 font-semibold text-ink">{age ?? '—'}</dd>
                   </div>
                   <div>
-                    <dt className="text-ink/40">Images</dt>
+                    <dt className="text-ink/40">{t['sc.images']}</dt>
                     <dd className="mt-0.5 font-semibold text-ink">{c.imageCount}</dd>
                   </div>
                 </dl>
 
                 <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
-                  <span className="text-[11.5px] text-ink/45">{c.symptoms}</span>
+                  <span className="text-[11.5px] text-ink/45">{caseSymptoms(c)}</span>
                   <Link href={`/student/cases/${c.id}`} className="text-[12.5px] font-bold text-action">
-                    Review case
+                    {t['sc.review']}
                   </Link>
                 </div>
               </article>

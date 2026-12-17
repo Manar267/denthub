@@ -5,7 +5,8 @@ import { createPlanAction, logSessionAction } from '@/lib/actions/student';
 import { Badge, Banner, Card, CardTitle, EmptyState, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { fmtDate, fmtDateTime } from '@/lib/format';
+import { caseTitle, fmtDate, sectionCode, sessionProcedure } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function SessionsPage({
   searchParams: { case?: string; ok?: string; error?: string };
 }) {
   const user = await requireRole('STUDENT');
+  const { t } = getI18n();
 
   const assignments = await prisma.caseAssignment.findMany({
     where: { studentId: user.id, status: { in: ['ACTIVE', 'PENDING'] } },
@@ -38,10 +40,10 @@ export default async function SessionsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Treatment progress"
-        title="Log a treatment session"
-        subtitle="Record what was done in the chair. Completing a session updates the patient's timeline and their remaining count."
-        actions={<Link href="/student/assignments" className="pill-line">My assignments</Link>}
+        eyebrow={t['ss.eyebrow']}
+        title={t['ss.title']}
+        subtitle={t['ss.subtitle']}
+        actions={<Link href="/student/assignments" className="pill-line">{t['scd.myAssignments']}</Link>}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
@@ -49,7 +51,7 @@ export default async function SessionsPage({
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.35fr]">
         <div className="space-y-3">
-          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Choose a case</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['ss.chooseCase']}</p>
           {assignments.map((a) => {
             const isActive = a.caseId === searchParams.case;
             const sessions = a.case.plan?.sessions ?? [];
@@ -63,21 +65,25 @@ export default async function SessionsPage({
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-[13.5px] font-bold text-ink">{a.case.title}</p>
-                  <span className="chip">{a.case.section.code}</span>
+                  <p className="text-[13.5px] font-bold text-ink">{caseTitle(a.case)}</p>
+                  <span className="chip">{sectionCode(a.case.section)}</span>
                 </div>
                 <p className="mt-1 text-[11.5px] text-ink/50">
                   {a.case.patient.fullName} ·{' '}
-                  {a.case.plan ? `${doneCount}/${a.case.plan.expectedSessions} sessions` : 'no plan yet'}
+                  {a.case.plan
+                    ? t['ss.caseProgress']
+                        .replace('{done}', String(doneCount))
+                        .replace('{expected}', String(a.case.plan.expectedSessions))
+                    : t['sa.noPlan']}
                 </p>
               </Link>
             );
           })}
           {assignments.length === 0 ? (
             <EmptyState
-              title="No active case"
-              body="Select a case before logging a session."
-              action={<Link href="/student/cases" className="pill-soft">Browse cases</Link>}
+              title={t['sa.emptyTitle']}
+              body={t['ss.emptyBody']}
+              action={<Link href="/student/cases" className="pill-soft">{t['sa.browse']}</Link>}
             />
           ) : null}
         </div>
@@ -85,39 +91,36 @@ export default async function SessionsPage({
         <div className="space-y-5">
           {!selected ? (
             <Card>
-              <CardTitle title="Select a case to continue" hint="Pick one of your active cases on the left." />
+              <CardTitle title={t['ss.selectTitle']} hint={t['ss.selectHint']} />
               <div className="rounded-2xl bg-tint/60 px-5 py-8 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-action shadow-softer">
                   <Icon name="plus" size={18} />
                 </span>
-                <p className="mt-3 text-[14px] font-semibold text-ink">Nothing selected yet</p>
-                <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-ink/55">
-                  A session can only be logged against a case assigned to you, and only while the plan still has
-                  sessions remaining.
-                </p>
+                <p className="mt-3 text-[14px] font-semibold text-ink">{t['ss.nothingTitle']}</p>
+                <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-ink/55">{t['ss.nothingBody']}</p>
               </div>
             </Card>
           ) : !plan ? (
             <Card>
               <CardTitle
-                title="Create the treatment plan"
-                hint={`${selected.case.title} · ${selected.case.patient.fullName}`}
+                title={t['ss.createPlanTitle']}
+                hint={`${caseTitle(selected.case)} · ${selected.case.patient.fullName}`}
               />
               <form action={createPlanAction} className="space-y-4">
                 <input type="hidden" name="caseId" value={selected.caseId} />
                 <div>
-                  <label className="label" htmlFor="summary">Plan summary</label>
+                  <label className="label" htmlFor="summary">{t['ss.planSummary']}</label>
                   <textarea
                     id="summary"
                     name="summary"
                     className="textarea"
                     required
                     defaultValue={selected.case.description.slice(0, 140)}
-                    placeholder="What the treatment will involve, visit by visit."
+                    placeholder={t['ss.planSummaryPh']}
                   />
                 </div>
                 <div className="sm:w-52">
-                  <label className="label" htmlFor="expectedSessions">Expected sessions</label>
+                  <label className="label" htmlFor="expectedSessions">{t['ss.expected']}</label>
                   <input
                     id="expectedSessions"
                     name="expectedSessions"
@@ -129,8 +132,8 @@ export default async function SessionsPage({
                   />
                 </div>
                 <div className="flex items-center gap-4 border-t border-line pt-4">
-                  <ToothButton size="sm">Create plan</ToothButton>
-                  <p className="text-[11.5px] text-ink/45">The patient is notified as soon as the plan is saved.</p>
+                  <ToothButton size="sm">{t['sa.createPlan']}</ToothButton>
+                  <p className="text-[11.5px] text-ink/45">{t['ss.planNotify']}</p>
                 </div>
               </form>
             </Card>
@@ -138,76 +141,80 @@ export default async function SessionsPage({
             <>
               <Card>
                 <CardTitle
-                  title="Session details"
-                  hint={`${selected.case.title} · session ${completed + 1} of ${plan.expectedSessions}`}
+                  title={t['ss.detailsTitle']}
+                  hint={`${caseTitle(selected.case)} · ${t['ss.sessionOf']
+                    .replace('{n}', String(completed + 1))
+                    .replace('{total}', String(plan.expectedSessions))}`}
                   action={<StatusBadge status={plan.status} />}
                 />
                 <div className="mb-5 flex items-center gap-3">
                   <ProgressBar value={completed} total={plan.expectedSessions} className="flex-1" />
-                  <span className="text-[12px] font-semibold text-ink/55">{remaining} remaining</span>
+                  <span className="text-[12px] font-semibold text-ink/55">
+                    {t['ss.remaining'].replace('{n}', String(remaining))}
+                  </span>
                 </div>
 
                 <form action={logSessionAction} className="space-y-4">
                   <input type="hidden" name="planId" value={plan.id} />
                   <div>
-                    <label className="label" htmlFor="procedure">Procedure performed</label>
+                    <label className="label" htmlFor="procedure">{t['ss.procedure']}</label>
                     <input
                       id="procedure"
                       name="procedure"
                       required
                       className="input"
-                      placeholder="e.g. Scaling and root planing, lower left quadrant"
+                      placeholder={t['ss.procedurePh']}
                     />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="label" htmlFor="durationMin">Duration (minutes)</label>
+                      <label className="label" htmlFor="durationMin">{t['ss.duration']}</label>
                       <input id="durationMin" name="durationMin" type="number" min={10} max={180} defaultValue={45} className="input" />
                     </div>
                     <div>
-                      <label className="label" htmlFor="clinicalNotes">Clinical notes (private)</label>
-                      <input id="clinicalNotes" name="clinicalNotes" className="input" placeholder="Findings, anaesthesia, materials" />
+                      <label className="label" htmlFor="clinicalNotes">{t['ss.notesPrivate']}</label>
+                      <input id="clinicalNotes" name="clinicalNotes" className="input" placeholder={t['ss.notesPrivatePh']} />
                     </div>
                   </div>
                   <div>
-                    <label className="label" htmlFor="clinicalNotesFull">Session notes for the clinic</label>
+                    <label className="label" htmlFor="clinicalNotesFull">{t['ss.notesClinic']}</label>
                     <textarea
                       id="clinicalNotesFull"
                       name="clinicalNotes"
                       className="textarea"
-                      placeholder="Pocket depths, materials used, tolerance, next step."
+                      placeholder={t['ss.notesClinicPh']}
                     />
                   </div>
                   <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4">
                     <ToothButton size="md" disabled={remaining === 0}>
-                      Complete session
+                      {t['ss.complete']}
                     </ToothButton>
-                    <p className="text-[11.5px] text-ink/45">
-                      Clinical notes are never shown to the patient (LF-15.2).
-                    </p>
+                    <p className="text-[11.5px] text-ink/45">{t['ss.notesNote']}</p>
                   </div>
                 </form>
               </Card>
 
               <Card>
-                <CardTitle title="Session history" hint="Recorded sessions for this plan." />
+                <CardTitle title={t['ss.history']} hint={t['ss.historyHint']} />
                 <div className="table-wrap">
                   <table className="tbl">
                     <thead>
                       <tr>
-                        <th>#</th>
-                        <th>Procedure</th>
-                        <th>Date</th>
-                        <th>Minutes</th>
-                        <th>Status</th>
+                        <th>{t['ss.thNum']}</th>
+                        <th>{t['ss.thProcedure']}</th>
+                        <th>{t['ss.thDate']}</th>
+                        <th>{t['ss.thMinutes']}</th>
+                        <th>{t['ss.thStatus']}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {plan.sessions.map((s) => (
                         <tr key={s.id}>
                           <td className="font-bold text-ink">{s.sessionNumber}</td>
-                          <td className="max-w-[280px] truncate">{s.procedure}</td>
-                          <td className="text-ink/60">{s.completedAt ? fmtDate(s.completedAt) : fmtDate(s.scheduledFor)}</td>
+                          <td className="max-w-[280px] truncate">{sessionProcedure(s)}</td>
+                          <td className="text-ink/60" dir="ltr">
+                            {s.completedAt ? fmtDate(s.completedAt) : fmtDate(s.scheduledFor)}
+                          </td>
                           <td className="text-ink/60">{s.durationMin}</td>
                           <td>
                             <StatusBadge status={s.status} />
@@ -217,7 +224,7 @@ export default async function SessionsPage({
                       {plan.sessions.length === 0 ? (
                         <tr>
                           <td colSpan={5} className="text-center text-ink/45">
-                            No session recorded yet.
+                            {t['ss.noSessions']}
                           </td>
                         </tr>
                       ) : null}

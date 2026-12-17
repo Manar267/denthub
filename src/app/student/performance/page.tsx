@@ -1,10 +1,11 @@
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import { updateStudentProfileAction } from '@/lib/actions/student';
-import { Avatar, Badge, Banner, Card, CardTitle, Meta, PageHeader, ProgressBar, Stat } from '@/components/ui';
+import { Avatar, Badge, Banner, Card, CardTitle, Meta, PageHeader, ProgressBar, Stat, label } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { fmtDate, timeAgo } from '@/lib/format';
+import { academicYear, caseTitle, fmtDate, sectionCode, timeAgo } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function PerformancePage({
 }) {
   const user = await requireRole('STUDENT');
   const profile = user.studentProfile;
+  const { t } = getI18n();
 
   const [reviews, allStudents, assignments] = await Promise.all([
     prisma.review.findMany({
@@ -44,27 +46,37 @@ export default async function PerformancePage({
   return (
     <>
       <PageHeader
-        eyebrow="Student performance"
-        title="Ratings, reviews and profile"
-        subtitle="Patients review you after each completed session. Your average and your completed sessions decide the monthly ranking."
+        eyebrow={t['sp.eyebrow']}
+        title={t['sp.title']}
+        subtitle={t['sp.subtitle']}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
       {searchParams.error ? <Banner kind="error" title={searchParams.error} /> : null}
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Average rating" value={avg ? avg.toFixed(1) : '—'} icon="star" hint={`${profile?.ratingCount ?? 0} reviews`} />
-        <Stat label="Sessions completed" value={profile?.completedSessions ?? 0} icon="check" tone="success" />
-        <Stat label="Cases completed" value={completedCases} icon="folder" tone="tint" />
-        <Stat label="Monthly rank" value={rank ? `#${rank}` : '—'} icon="chart" hint={`of ${ranked.length} students`} />
+        <Stat
+          label={t['sp.avgRating']}
+          value={avg ? avg.toFixed(1) : '—'}
+          icon="star"
+          hint={t['sp.reviewsCount'].replace('{n}', String(profile?.ratingCount ?? 0))}
+        />
+        <Stat label={t['sp.sessionsDone']} value={profile?.completedSessions ?? 0} icon="check" tone="success" />
+        <Stat label={t['sp.casesDone']} value={completedCases} icon="folder" tone="tint" />
+        <Stat
+          label={t['sp.rank']}
+          value={rank ? `#${rank}` : '—'}
+          icon="chart"
+          hint={t['sp.ofStudents'].replace('{n}', String(ranked.length))}
+        />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
         <div className="space-y-5">
           <Card>
-            <CardTitle title="Patient reviews" hint="Only verified, completed sessions can be reviewed, once each." />
+            <CardTitle title={t['sp.reviewsTitle']} hint={t['sp.reviewsHint']} />
             {reviews.length === 0 ? (
-              <p className="text-[13px] text-ink/50">No review yet. Complete a session and your patient can rate it.</p>
+              <p className="text-[13px] text-ink/50">{t['sp.noReviews']}</p>
             ) : (
               <div className="space-y-3">
                 {reviews.map((r) => (
@@ -75,7 +87,7 @@ export default async function PerformancePage({
                         <div>
                           <p className="text-[12.5px] font-semibold text-ink">{r.patient.fullName}</p>
                           <p className="text-[10.5px] text-ink/40">
-                            {r.session.plan.case.title} · {timeAgo(r.createdAt)}
+                            {caseTitle(r.session.plan.case)} · {timeAgo(r.createdAt)}
                           </p>
                         </div>
                       </div>
@@ -93,44 +105,44 @@ export default async function PerformancePage({
           </Card>
 
           <Card>
-            <CardTitle title="Clinical experience" hint="Shown to patients on your public profile." />
+            <CardTitle title={t['sp.experienceTitle']} hint={t['sp.experienceHint']} />
             <form action={updateStudentProfileAction} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="label" htmlFor="academicYear">Academic year</label>
+                  <label className="label" htmlFor="academicYear">{t['sp.academicYear']}</label>
                   <select id="academicYear" name="academicYear" className="select" defaultValue={profile?.academicYear ?? 'Year 4'}>
                     {['Year 3', 'Year 4', 'Year 5', 'Intern'].map((y) => (
-                      <option key={y} value={y}>{y}</option>
+                      <option key={y} value={y}>{academicYear(y)}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="label">University ID</label>
+                  <label className="label">{t['sp.uniId']}</label>
                   <input className="input bg-tint/50" value={profile?.universityId ?? ''} readOnly />
                 </div>
               </div>
               <div>
-                <label className="label" htmlFor="clinicalExperience">Clinical experience</label>
+                <label className="label" htmlFor="clinicalExperience">{t['sp.experience']}</label>
                 <textarea
                   id="clinicalExperience"
                   name="clinicalExperience"
                   className="textarea"
                   defaultValue={profile?.clinicalExperience ?? ''}
-                  placeholder="Rotations, procedures performed, supervised hours."
+                  placeholder={t['sp.experiencePh']}
                 />
               </div>
               <div>
-                <label className="label" htmlFor="qualifications">Qualifications</label>
+                <label className="label" htmlFor="qualifications">{t['sp.qualifications']}</label>
                 <textarea
                   id="qualifications"
                   name="qualifications"
                   className="textarea min-h-[80px]"
                   defaultValue={profile?.qualifications ?? ''}
-                  placeholder="Certificates, courses, memberships."
+                  placeholder={t['sp.qualificationsPh']}
                 />
               </div>
               <div className="border-t border-line pt-4">
-                <ToothButton size="sm">Save profile</ToothButton>
+                <ToothButton size="sm">{t['sp.save']}</ToothButton>
               </div>
             </form>
           </Card>
@@ -138,7 +150,7 @@ export default async function PerformancePage({
 
         <div className="space-y-5">
           <Card>
-            <CardTitle title="Rating breakdown" />
+            <CardTitle title={t['sp.breakdown']} />
             <div className="space-y-2.5">
               {distribution.map((d) => (
                 <div key={d.rating} className="flex items-center gap-3">
@@ -149,15 +161,13 @@ export default async function PerformancePage({
               ))}
             </div>
             <div className="mt-4 rounded-2xl bg-tint/70 px-4 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Eligibility</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-ink/60">
-                A student needs at least one valid review to appear on the leaderboard.
-              </p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sp.eligibility']}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-ink/60">{t['sp.eligibilityBody']}</p>
             </div>
           </Card>
 
           <Card>
-            <CardTitle title="Monthly leaderboard" hint="Average rating, then completed sessions." />
+            <CardTitle title={t['sp.leaderboard']} hint={t['sp.leaderboardHint']} />
             <div className="space-y-2.5">
               {ranked.slice(0, 5).map((s, i) => (
                 <div
@@ -176,7 +186,7 @@ export default async function PerformancePage({
                   <Avatar name={s.user.fullName} size={28} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-semibold text-ink">{s.user.fullName}</p>
-                    <p className="text-[10.5px] text-ink/40">{s.section?.code ?? '—'}</p>
+                    <p className="text-[10.5px] text-ink/40">{s.section ? sectionCode(s.section) : '—'}</p>
                   </div>
                   <span className="text-[12px] font-bold text-ink">{s.avg ? s.avg.toFixed(1) : '—'}</span>
                 </div>
@@ -185,20 +195,26 @@ export default async function PerformancePage({
           </Card>
 
           <Card>
-            <CardTitle title="Subscription" />
+            <CardTitle title={t['sp.subscription']} />
             <dl className="space-y-3 text-[12.5px]">
               <div className="flex items-center justify-between">
-                <dt className="text-ink/50">Status</dt>
-                <dd><Badge tone={profile?.subscriptionStatus === 'ACTIVE' ? 'success' : 'info'}>{profile?.subscriptionStatus?.toLowerCase()}</Badge></dd>
+                <dt className="text-ink/50">{t['sp.status']}</dt>
+                <dd>
+                  <Badge tone={profile?.subscriptionStatus === 'ACTIVE' ? 'success' : 'info'}>
+                    {label(profile?.subscriptionStatus ?? 'PENDING')}
+                  </Badge>
+                </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-ink/50">Trial ends</dt>
-                <dd className="font-semibold text-ink">{profile?.trialEndsAt ? fmtDate(profile.trialEndsAt) : '—'}</dd>
+                <dt className="text-ink/50">{t['sp.trialEnds']}</dt>
+                <dd className="font-semibold text-ink" dir="ltr">
+                  {profile?.trialEndsAt ? fmtDate(profile.trialEndsAt) : '—'}
+                </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-ink/50">Paid until</dt>
-                <dd className="font-semibold text-ink">
-                  {profile?.subscriptionEndsAt ? fmtDate(profile.subscriptionEndsAt) : 'not subscribed'}
+                <dt className="text-ink/50">{t['sp.paidUntil']}</dt>
+                <dd className="font-semibold text-ink" dir="ltr">
+                  {profile?.subscriptionEndsAt ? fmtDate(profile.subscriptionEndsAt) : t['sp.notSubscribed']}
                 </dd>
               </div>
             </dl>

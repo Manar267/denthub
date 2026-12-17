@@ -152,6 +152,15 @@ export function fmtDayNum(d: Date | string): string {
   return new Intl.DateTimeFormat(intlLocale(), { timeZone: TZ, day: '2-digit' }).format(new Date(d));
 }
 
+/** Case symptoms as the patient reported them, in the active locale. */
+export function caseSymptoms(
+  c: { symptoms?: string | null; symptomsAr?: string | null },
+  fallback = '—'
+): string {
+  if (getLocale() === 'ar' && c.symptomsAr) return c.symptomsAr;
+  return c.symptoms ?? fallback;
+}
+
 /** Appointment reason and slot room, in the active locale. */
 export function appointmentReason(a: { reason?: string | null; reasonAr?: string | null }, fallback = ''): string {
   if (getLocale() === 'ar' && a.reasonAr) return a.reasonAr;

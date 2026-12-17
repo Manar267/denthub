@@ -182,6 +182,7 @@ model PatientCase {
   description String
   descriptionAr String?
   symptoms    String?
+  symptomsAr  String?
   // LOW | MEDIUM | HIGH
   urgency     String   @default("MEDIUM")
   // OPEN | ASSIGNED | IN_TREATMENT | COMPLETED | CLOSED

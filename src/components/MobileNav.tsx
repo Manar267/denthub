@@ -91,7 +91,7 @@ export default function MobileNav({
                 restActive ? 'bg-chip text-action' : 'text-ink/45'
               }`}
             >
-              <Icon name="layers" size={18} />
+              <Icon name="dots" size={18} />
             </span>
             <span className="line-clamp-2 w-full text-center text-[9.5px] leading-[1.2]">{moreLabel}</span>
           </button>

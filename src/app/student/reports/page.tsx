@@ -5,7 +5,8 @@ import { saveReportAction } from '@/lib/actions/student';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import ToothButton from '@/components/ToothButton';
-import { fmtDate } from '@/lib/format';
+import { caseTitle, fmtDate, sectionName, sessionProcedure } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function ReportsPage({
   searchParams: { session?: string; ok?: string; error?: string };
 }) {
   const user = await requireRole('STUDENT');
+  const { t } = getI18n();
 
   const sessions = await prisma.treatmentSession.findMany({
     where: { studentId: user.id, status: 'COMPLETED' },
@@ -32,10 +34,10 @@ export default async function ReportsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Clinical reports"
-        title="Reports and clinical notes"
-        subtitle="Write a report for every completed session. Only you and the clinic administrator can read it."
-        actions={<Link href="/student/sessions" className="pill-line">Log a session</Link>}
+        eyebrow={t['sr.eyebrow']}
+        title={t['sr.title']}
+        subtitle={t['sr.subtitle']}
+        actions={<Link href="/student/sessions" className="pill-line">{t['scd.logSession']}</Link>}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
@@ -44,8 +46,10 @@ export default async function ReportsPage({
       <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">Completed sessions</p>
-            <span className="text-[11px] text-ink/40">{pending.length} without a report</span>
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/40">{t['sr.completedSessions']}</p>
+            <span className="text-[11px] text-ink/40">
+              {t['sr.withoutReport'].replace('{n}', String(pending.length))}
+            </span>
           </div>
           {sessions.map((s) => (
             <Link
@@ -57,17 +61,17 @@ export default async function ReportsPage({
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[13px] font-bold leading-snug text-ink">
-                  Session {s.sessionNumber} · {s.procedure}
+                  {t['sd.session']} {s.sessionNumber} · {sessionProcedure(s)}
                 </p>
                 <StatusBadge status={s.report?.status ?? 'PLANNED'} />
               </div>
               <p className="mt-1 text-[11.5px] text-ink/45">
-                {s.plan.case.title} · {s.completedAt ? fmtDate(s.completedAt) : ''}
+                {caseTitle(s.plan.case)} · <span dir="ltr">{s.completedAt ? fmtDate(s.completedAt) : ''}</span>
               </p>
             </Link>
           ))}
           {sessions.length === 0 ? (
-            <EmptyState title="No completed session" body="A report can be written only after a session is completed." />
+            <EmptyState title={t['sr.noSessions']} body={t['sr.noSessionsBody']} />
           ) : null}
         </div>
 
@@ -75,81 +79,86 @@ export default async function ReportsPage({
           {selected ? (
             <Card>
               <CardTitle
-                title={selected.report ? 'Edit report' : 'New clinical report'}
-                hint={`${selected.plan.case.patient.fullName} · ${selected.plan.case.section.name} · session ${selected.sessionNumber}`}
+                title={selected.report ? t['sr.editTitle'] : t['sr.newTitle']}
+                hint={`${selected.plan.case.patient.fullName} · ${sectionName(selected.plan.case.section)} · ${t['sd.session']} ${selected.sessionNumber}`}
                 action={selected.report ? <StatusBadge status={selected.report.status} /> : null}
               />
               <form action={saveReportAction} className="space-y-4">
                 <input type="hidden" name="sessionId" value={selected.id} />
                 <div>
-                  <label className="label" htmlFor="title">Report title</label>
+                  <label className="label" htmlFor="title">{t['sr.reportTitle']}</label>
                   <input
                     id="title"
                     name="title"
                     className="input"
-                    defaultValue={selected.report?.title ?? `Session ${selected.sessionNumber} · ${selected.procedure}`}
+                    defaultValue={
+                      selected.report?.title ??
+                      `${t['sd.session']} ${selected.sessionNumber} · ${sessionProcedure(selected)}`
+                    }
                   />
                 </div>
                 <div>
-                  <label className="label" htmlFor="findings">Clinical findings</label>
+                  <label className="label" htmlFor="findings">{t['sr.findings']}</label>
                   <textarea
                     id="findings"
                     name="findings"
                     required
                     className="textarea"
                     defaultValue={selected.report?.findings ?? ''}
-                    placeholder="What you observed: tooth, surfaces, periodontal state, radiographs."
+                    placeholder={t['sr.findingsPh']}
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="label" htmlFor="diagnosis">Diagnosis</label>
+                    <label className="label" htmlFor="diagnosis">{t['sr.diagnosis']}</label>
                     <input id="diagnosis" name="diagnosis" className="input" defaultValue={selected.report?.diagnosis ?? ''} />
                   </div>
                   <div>
-                    <label className="label" htmlFor="treatment">Treatment performed</label>
+                    <label className="label" htmlFor="treatment">{t['sr.treatment']}</label>
                     <input id="treatment" name="treatment" className="input" defaultValue={selected.report?.treatment ?? ''} />
                   </div>
                 </div>
                 <div>
-                  <label className="label" htmlFor="recommendations">Recommendations</label>
+                  <label className="label" htmlFor="recommendations">{t['sr.recommendations']}</label>
                   <textarea
                     id="recommendations"
                     name="recommendations"
                     className="textarea min-h-[80px]"
                     defaultValue={selected.report?.recommendations ?? ''}
-                    placeholder="Follow-up interval, home care, next visit."
+                    placeholder={t['sr.recommendationsPh']}
                   />
                 </div>
                 <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
                   <button type="submit" name="intent" value="DRAFT" className="pill-line">
-                    Save draft
+                    {t['sr.saveDraft']}
                   </button>
                   <ToothButton size="sm" name="intent" value="SUBMIT">
-                    Submit report
+                    {t['sr.submit']}
                   </ToothButton>
-                  <p className="text-[11.5px] text-ink/45">Submitted reports are locked for the patient record.</p>
+                  <p className="text-[11.5px] text-ink/45">{t['sr.locked']}</p>
                 </div>
               </form>
             </Card>
           ) : (
             <Card>
-              <CardTitle title="Choose a session" hint="Pick a completed session on the left to write or edit its report." />
+              <CardTitle title={t['sr.chooseSession']} hint={t['sr.chooseHint']} />
               <div className="rounded-2xl bg-tint/60 px-5 py-10 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-action shadow-softer">
                   <Icon name="clipboard" size={18} />
                 </span>
-                <p className="mt-3 text-[14px] font-semibold text-ink">No session selected</p>
-                <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-ink/55">
-                  A clinical report is attached to one completed session. You can save it as a draft and submit it
-                  when the wording is final.
-                </p>
+                <p className="mt-3 text-[14px] font-semibold text-ink">{t['sr.noneTitle']}</p>
+                <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-ink/55">{t['sr.noneBody']}</p>
               </div>
             </Card>
           )}
 
           <Card>
-            <CardTitle title={`Submitted reports (${reports.filter((r) => r.report?.status === 'SUBMITTED').length})`} />
+            <CardTitle
+              title={t['sr.submittedCount'].replace(
+                '{n}',
+                String(reports.filter((r) => r.report?.status === 'SUBMITTED').length)
+              )}
+            />
             <div className="space-y-3">
               {reports
                 .filter((r) => r.report)
@@ -161,11 +170,18 @@ export default async function ReportsPage({
                     </div>
                     <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink/50">{r.report?.findings}</p>
                     <p className="mt-1 text-[10.5px] uppercase tracking-[0.08em] text-ink/35">
-                      {r.plan.case.title} · {r.report?.submittedAt ? `submitted ${fmtDate(r.report.submittedAt)}` : 'draft'}
+                      {caseTitle(r.plan.case)} ·{' '}
+                      {r.report?.submittedAt ? (
+                        <>
+                          {t['sr.submittedOn']} <span dir="ltr">{fmtDate(r.report.submittedAt)}</span>
+                        </>
+                      ) : (
+                        t['sr.draft']
+                      )}
                     </p>
                   </div>
                 ))}
-              {reports.length === 0 ? <p className="text-[13px] text-ink/50">No report written yet.</p> : null}
+              {reports.length === 0 ? <p className="text-[13px] text-ink/50">{t['sr.noneWritten']}</p> : null}
             </div>
           </Card>
         </div>
