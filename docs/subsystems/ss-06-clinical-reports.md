@@ -5,7 +5,7 @@
 | Subsystem | SS-06 Clinical Reports |
 | Owner | Adham Ahmed Abdelaliem (24100499) |
 | Requirements | HF-17 · UC-17 |
-| Branch | `feature/ss-06-adham` |
+| Branch | `adham` |
 
 A report is bound to one completed session of the student's own case. Access is checked in the action before any read or write, and the patient view never exposes the report body.
 

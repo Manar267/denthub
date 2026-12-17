@@ -5,7 +5,7 @@
 | Subsystem | SS-04 Patient Case Management |
 | Owner | Haneen Wael Abdelhamed (24100540) |
 | Requirements | HF-11 – HF-13 · UC-11 – UC-13 |
-| Branch | `feature/ss-04-haneen` |
+| Branch | `haneen` |
 
 Selecting a case creates the assignment and flips the case to ASSIGNED in one transaction, so two students cannot take the same case. The cap of four active cases per student is enforced in the action, not only in the interface.
 

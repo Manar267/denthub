@@ -5,7 +5,7 @@
 | Subsystem | SS-07 Student Performance |
 | Owner | Omar Ahmed Othman Ahmed Hassan (24100586) |
 | Requirements | HF-18 – HF-20 · UC-18 – UC-20 |
-| Branch | `feature/ss-07-omar` |
+| Branch | `omar` |
 
 A review is accepted only for a completed session of the reviewer's own case and only once per session. The student's rating sum and count are updated in the same transaction, and the leaderboard ranks by average rating then completed sessions.
 

@@ -5,7 +5,7 @@
 | Subsystem | SS-01 User Management |
 | Owner | Rodina Mahmoud Adel Ghanem (24100549) |
 | Requirements | HF-01 – HF-04 · UC-01 – UC-04 |
-| Branch | `feature/ss-01-rodina` |
+| Branch | `rodina` |
 
 Registration creates the account and its role profile in one transaction. Every protected page and server action calls requireRole, so a patient can never reach a student or admin route. Identity verification moves PENDING to VERIFIED or REJECTED and writes an audit row.
 

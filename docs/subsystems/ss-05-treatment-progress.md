@@ -5,7 +5,7 @@
 | Subsystem | SS-05 Treatment Progress |
 | Owner | Manar Samir Mohamed Rezk (24100644) |
 | Requirements | HF-14 – HF-16 · UC-14 – UC-16 |
-| Branch | `feature/ss-05-manar` |
+| Branch | `manar` |
 
 Completing a session increments the student's completed counter, notifies the patient, and closes the plan, the case and the assignment when the last planned session is recorded. Clinical notes are never selected into the patient view (LF-15.2).
 
