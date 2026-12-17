@@ -93,7 +93,7 @@ async function login(page, account) {
   await page.type('#password', account.password);
   await Promise.all([
     page.waitForNavigation({ waitUntil: 'networkidle2' }).catch(() => {}),
-    page.click('button[type="submit"]')
+    page.focus('#password').then(() => page.keyboard.press('Enter'))
   ]);
   await sleep(600);
 }

@@ -143,3 +143,11 @@ export function caseDescription(c: { description: string; descriptionAr?: string
 export function sessionProcedure(s: { procedure: string; procedureAr?: string | null }): string {
   return getLocale() === 'ar' && s.procedureAr ? s.procedureAr : s.procedure;
 }
+
+export function fmtMonthShort(d: Date | string): string {
+  return new Intl.DateTimeFormat(intlLocale(), { timeZone: TZ, month: 'short' }).format(new Date(d));
+}
+
+export function fmtDayNum(d: Date | string): string {
+  return new Intl.DateTimeFormat(intlLocale(), { timeZone: TZ, day: '2-digit' }).format(new Date(d));
+}

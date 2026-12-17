@@ -5,7 +5,8 @@ import { cancelAppointmentAction } from '@/lib/actions/patient';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import SuccessBurst from '@/components/SuccessBurst';
 import Icon from '@/components/Icon';
-import { fmtDate, fmtDateTime, fmtTime, sectionName } from '@/lib/format';
+import { fmtDate, fmtDateTime, fmtDayNum, fmtMonthShort, fmtTime, sectionName } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,7 @@ export default async function AppointmentsPage({
   searchParams: { ok?: string; error?: string };
 }) {
   const user = await requireRole('PATIENT');
+  const { t } = getI18n();
 
   const appointments = await prisma.appointment.findMany({
     where: { patientId: user.id },
@@ -32,10 +34,10 @@ export default async function AppointmentsPage({
   return (
     <>
       <PageHeader
-        eyebrow="My appointments"
-        title="Bookings and visit history"
-        subtitle="View the details of every booking, cancel an eligible one, and keep track of completed visits."
-        actions={<Link href="/patient/book" className="pill-primary"><Icon name="plus" size={15} /> New booking</Link>}
+        eyebrow={t['nav.appointments']}
+        title={t['appt.title']}
+        subtitle={t['appt.subtitle']}
+        actions={<Link href="/patient/book" className="pill-primary"><Icon name="plus" size={15} /> {t['appt.new']}</Link>}
       />
 
       {searchParams.ok ? <Banner title={searchParams.ok} /> : null}
@@ -44,17 +46,17 @@ export default async function AppointmentsPage({
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl2 bg-tint px-5 py-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/45">Upcoming</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/45">{t['appt.upcoming']}</p>
           <p className="mt-1 text-[26px] font-bold leading-none text-ink">{upcoming.length}</p>
         </div>
         <div className="rounded-xl2 bg-successBg px-5 py-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-successInk/70">Completed</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-successInk/70">{t['appt.completed']}</p>
           <p className="mt-1 text-[26px] font-bold leading-none text-successInk">
             {appointments.filter((a) => a.status === 'COMPLETED').length}
           </p>
         </div>
         <div className="rounded-xl2 border border-line bg-white px-5 py-4 shadow-softer">
-          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/45">Cancellations used</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink/45">{t['appt.used']}</p>
           <p className="mt-1 text-[26px] font-bold leading-none text-ink">
             {cancelledCount}
             <span className="text-[15px] font-semibold text-ink/35"> / 2</span>
@@ -64,12 +66,12 @@ export default async function AppointmentsPage({
 
       <div className="space-y-5">
         <Card>
-          <CardTitle title="Upcoming appointments" hint="A booking can be cancelled until two bookings have been cancelled before, or once a student is assigned." />
+          <CardTitle title={t['appt.upcomingTitle']} hint={t['appt.upcomingHint']} />
           {upcoming.length === 0 ? (
             <EmptyState
-              title="No upcoming appointments"
-              body="Pick a section and an open slot to book your next visit."
-              action={<Link href="/patient/book" className="pill-soft">Book a slot</Link>}
+              title={t['appt.empty.title']}
+              body={t['appt.empty.body']}
+              action={<Link href="/patient/book" className="pill-soft">{t['appt.empty.cta']}</Link>}
             />
           ) : (
             <div className="space-y-3">
@@ -81,10 +83,10 @@ export default async function AppointmentsPage({
                       <div className="flex gap-4">
                         <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-tint">
                           <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-actionDeep/60">
-                            {new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(a.slot.startsAt)}
+                            {fmtMonthShort(a.slot.startsAt)}
                           </span>
                           <span className="text-[20px] font-bold leading-none text-actionDeep">
-                            {new Intl.DateTimeFormat('en-GB', { day: '2-digit' }).format(a.slot.startsAt)}
+                            {fmtDayNum(a.slot.startsAt)}
                           </span>
                         </div>
                         <div>
@@ -100,7 +102,7 @@ export default async function AppointmentsPage({
                               <Icon name="user" size={11} /> {a.student.fullName}
                             </p>
                           ) : (
-                            <p className="mt-2 text-[11.5px] text-ink/40">No student assigned yet</p>
+                            <p className="mt-2 text-[11.5px] text-ink/40">{t['appt.noStudent']}</p>
                           )}
                         </div>
                       </div>
@@ -111,14 +113,14 @@ export default async function AppointmentsPage({
                           <form action={cancelAppointmentAction}>
                             <input type="hidden" name="appointmentId" value={a.id} />
                             <button type="submit" className="pill-danger px-4 py-2 text-[12.5px]">
-                              Cancel booking
+                              {t['appt.cancel']}
                             </button>
                           </form>
                         ) : (
                           <span className="max-w-[190px] text-right text-[11px] leading-snug text-ink/40">
                             {a.studentId
-                              ? 'Locked: a student is assigned'
-                              : 'Locked: two cancellations already used'}
+                              ? t['appt.lockedStudent']
+                              : t['appt.lockedCount']}
                           </span>
                         )}
                       </div>
@@ -131,19 +133,19 @@ export default async function AppointmentsPage({
         </Card>
 
         <Card>
-          <CardTitle title="Visit history" hint="Completed and cancelled bookings stay in your record for the clinic." />
+          <CardTitle title={t['appt.history']} hint={t['appt.historyHint']} />
           {past.length === 0 ? (
-            <p className="text-[13px] text-ink/50">No earlier appointments.</p>
+            <p className="text-[13px] text-ink/50">{t['appt.noHistory']}</p>
           ) : (
             <div className="table-wrap">
               <table className="tbl">
                 <thead>
                   <tr>
-                    <th>Date</th>
-                    <th>Section</th>
-                    <th>Room</th>
-                    <th>Student</th>
-                    <th>Status</th>
+                    <th>{t['appt.col.date']}</th>
+                    <th>{t['appt.col.section']}</th>
+                    <th>{t['appt.col.room']}</th>
+                    <th>{t['appt.col.student']}</th>
+                    <th>{t['appt.col.status']}</th>
                   </tr>
                 </thead>
                 <tbody>
