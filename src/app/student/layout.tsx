@@ -1,27 +1,29 @@
 import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/auth';
 import Shell from '@/components/Shell';
+import { getI18n } from '@/lib/locale';
 
 export const dynamic = 'force-dynamic';
 
 const NAV = [
-  { href: '/student', label: 'Overview', icon: 'home' },
-  { href: '/student/cases', label: 'Available cases', icon: 'folder' },
-  { href: '/student/assignments', label: 'My assignments', icon: 'clipboard' },
-  { href: '/student/sessions', label: 'Log a session', icon: 'plus' },
-  { href: '/student/reports', label: 'Clinical reports', icon: 'chart' },
-  { href: '/student/performance', label: 'Performance', icon: 'star' }
+  { href: '/student', label: 'nav.overview', icon: 'home' },
+  { href: '/student/cases', label: 'nav.cases', icon: 'folder' },
+  { href: '/student/assignments', label: 'nav.assignments', icon: 'clipboard' },
+  { href: '/student/sessions', label: 'nav.sessions', icon: 'plus' },
+  { href: '/student/reports', label: 'nav.reports', icon: 'chart' },
+  { href: '/student/performance', label: 'nav.performance', icon: 'star' }
 ];
 
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole('STUDENT');
   const unread = await prisma.notification.count({ where: { userId: user.id, isRead: false } });
+  const { t } = getI18n();
 
   return (
     <Shell
       user={{ fullName: user.fullName, email: user.email, role: user.role }}
-      roleLabel="Student portal"
-      nav={NAV}
+      roleLabel={t['app.role.student']}
+      nav={NAV.map((item) => ({ ...item, label: t[item.label as keyof typeof t] }))}
       root="/student"
       notificationHref="/student"
       notificationCount={unread}

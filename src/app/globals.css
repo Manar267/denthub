@@ -188,3 +188,15 @@ h4 {
 .tooth-cta:active {
   transform: translateY(0) scale(0.98);
 }
+
+/* ---------- arabic / rtl ---------- */
+html[dir='rtl'] body {
+  font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+}
+html[dir='rtl'] .tbl thead th,
+html[dir='rtl'] .label {
+  letter-spacing: 0;
+}
+html[dir='rtl'] .text-left {
+  text-align: right;
+}

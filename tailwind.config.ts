@@ -24,7 +24,7 @@ const config: Config = {
         pop: '0 20px 44px rgba(23,72,133,.18)'
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif']
+        sans: ['var(--font-latin)', 'var(--font-arabic)', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif']
       },
       keyframes: {
         floatTooth: {

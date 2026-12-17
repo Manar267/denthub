@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import { ToothIcon } from './ToothIcon';
+import { getDict } from '@/lib/i18n';
+import { getLocale } from '@/lib/locale';
 
 export type Tone = 'info' | 'success' | 'warn' | 'danger' | 'muted' | 'neutral';
 
@@ -62,6 +64,9 @@ export const STATUS_LABEL: Record<string, string> = {
 };
 
 export function label(status: string) {
+  const dict = getDict(getLocale());
+  const key = `status.${status}` as keyof typeof dict;
+  if (dict[key]) return dict[key];
   return STATUS_LABEL[status] ?? status.replaceAll('_', ' ').toLowerCase();
 }
 

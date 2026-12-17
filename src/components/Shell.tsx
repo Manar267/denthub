@@ -4,6 +4,8 @@ import NavLinks, { type NavItem } from './NavLinks';
 import { ToothIcon } from './ToothIcon';
 import { Avatar } from './ui';
 import { firstName, surname } from '@/lib/format';
+import { getI18n } from '@/lib/locale';
+import LanguageSwitch from './LanguageSwitch';
 import { logoutAction } from '@/lib/actions/auth';
 
 export type ShellUser = {
@@ -29,9 +31,11 @@ export default function Shell({
   notificationCount?: number;
   children: React.ReactNode;
 }) {
+  const { locale, t } = getI18n();
+
   return (
     <div className="min-h-screen bg-transparent">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[268px] flex-col border-r border-line bg-white/90 px-4 py-6 backdrop-blur lg:flex">
+      <aside className="fixed inset-y-0 start-0 z-30 hidden w-[268px] flex-col border-e border-line bg-white/90 px-4 py-6 backdrop-blur lg:flex">
         <Link href={root} className="mb-7 flex items-center gap-3 px-2">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint text-action shadow-softer">
             <ToothIcon size={19} />
@@ -60,13 +64,13 @@ export default function Shell({
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2 text-[12.5px] font-semibold text-ink/70 shadow-softer transition hover:text-actionDeep"
             >
               <Icon name="logout" size={14} />
-              Sign out
+              {t['app.signOut']}
             </button>
           </form>
         </div>
       </aside>
 
-      <div className="lg:pl-[268px]">
+      <div className="lg:ps-[268px]">
         <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur">
           <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
             <Link href={root} className="flex items-center gap-2 lg:hidden">
@@ -78,9 +82,10 @@ export default function Shell({
             <div className="hidden items-center gap-2 text-[12.5px] font-semibold text-ink/45 lg:flex">
               <span className="rounded-full bg-tint px-3 py-1 text-actionDeep">{roleLabel}</span>
               <span className="text-ink/25">/</span>
-              <span>Alamein International University</span>
+              <span>{t['app.university']}</span>
             </div>
             <div className="flex items-center gap-2.5">
+              <LanguageSwitch locale={locale} label={t['app.language']} />
               <Link
                 href={notificationHref}
                 className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink/60 transition hover:text-actionDeep"
