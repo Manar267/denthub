@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { Badge, Card, CardTitle, EmptyState, InlineLink, PageHeader, ProgressBar, Stat, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
 import { ToothIcon } from '@/components/ToothIcon';
-import { fmtDate, fmtTime, timeAgo } from '@/lib/format';
+import { fmtDate, fmtTime, sectionName, timeAgo } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -85,7 +85,7 @@ export default async function PatientDashboard() {
                   <p className="mt-4 text-[30px] font-bold leading-tight tracking-[-0.03em] text-ink">
                     {fmtDate(nextAppointment.slot.startsAt)} · {fmtTime(nextAppointment.slot.startsAt)}
                   </p>
-                  <p className="mt-1.5 text-[14px] font-semibold text-ink/70">{nextAppointment.slot.section.name}</p>
+                  <p className="mt-1.5 text-[14px] font-semibold text-ink/70">{sectionName(nextAppointment.slot.section)}</p>
                   <div className="mt-5 grid gap-3 sm:grid-cols-3">
                     <div className="rounded-2xl bg-white/85 px-4 py-3">
                       <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink/40">Room</p>

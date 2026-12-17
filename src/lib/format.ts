@@ -1,8 +1,15 @@
+import { getLocale } from './locale';
+
 const TZ = 'Africa/Cairo';
+
+/** Arabic uses Latin digits (the client asked for them) with Egyptian month names. */
+function intlLocale(): string {
+  return getLocale() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+}
 
 export function fmtDate(d: Date | string | null | undefined): string {
   if (!d) return '—';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(intlLocale(), {
     timeZone: TZ,
     day: '2-digit',
     month: 'short',
@@ -12,7 +19,7 @@ export function fmtDate(d: Date | string | null | undefined): string {
 
 export function fmtTime(d: Date | string | null | undefined): string {
   if (!d) return '—';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(intlLocale(), {
     timeZone: TZ,
     hour: '2-digit',
     minute: '2-digit',
@@ -27,7 +34,7 @@ export function fmtDateTime(d: Date | string | null | undefined): string {
 
 export function fmtDayLong(d: Date | string | null | undefined): string {
   if (!d) return '—';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(intlLocale(), {
     timeZone: TZ,
     weekday: 'long',
     day: '2-digit',
@@ -37,7 +44,17 @@ export function fmtDayLong(d: Date | string | null | undefined): string {
 
 export function fmtMoney(n: number | null | undefined, currency = 'EGP'): string {
   if (n == null) return '—';
-  return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(n)} ${currency}`;
+  const label = getLocale() === 'ar' ? 'ج.م' : currency;
+  return `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(n)} ${label}`;
+}
+
+/** Section name in the active locale, falling back to the English one. */
+export function sectionName(section: { name: string; nameAr?: string | null }): string {
+  return getLocale() === 'ar' && section.nameAr ? section.nameAr : section.name;
+}
+
+export function sectionDescription(section: { description?: string | null; descriptionAr?: string | null }): string {
+  return getLocale() === 'ar' && section.descriptionAr ? section.descriptionAr : section.description ?? '';
 }
 
 export function timeAgo(d: Date | string): string {

@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { submitReviewAction } from '@/lib/actions/patient';
 import { Banner, Badge, Card, CardTitle, EmptyState, PageHeader, ProgressBar, StatusBadge } from '@/components/ui';
 import Icon from '@/components/Icon';
-import { fmtDate } from '@/lib/format';
+import { fmtDate, sectionName } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,7 +67,7 @@ export default async function ProgressPage({
                     </div>
                     <h2 className="mt-3 text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">{c.title}</h2>
                     <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink/55">{c.description}</p>
-                    <p className="mt-2 text-[11.5px] text-ink/40">Opened {fmtDate(c.createdAt)} · {c.section.name}</p>
+                    <p className="mt-2 text-[11.5px] text-ink/40">Opened {fmtDate(c.createdAt)} · {sectionName(c.section)}</p>
                   </div>
 
                   {student ? (

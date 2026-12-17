@@ -5,7 +5,7 @@ import { cancelAppointmentAction } from '@/lib/actions/patient';
 import { Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import SuccessBurst from '@/components/SuccessBurst';
 import Icon from '@/components/Icon';
-import { fmtDate, fmtDateTime, fmtTime } from '@/lib/format';
+import { fmtDate, fmtDateTime, fmtTime, sectionName } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -88,7 +88,7 @@ export default async function AppointmentsPage({
                           </span>
                         </div>
                         <div>
-                          <p className="text-[15px] font-bold text-ink">{a.slot.section.name}</p>
+                          <p className="text-[15px] font-bold text-ink">{sectionName(a.slot.section)}</p>
                           <p className="mt-0.5 text-[12.5px] text-ink/55">
                             {fmtDate(a.slot.startsAt)} · {fmtTime(a.slot.startsAt)} · {a.slot.durationMin} min
                           </p>
@@ -150,7 +150,7 @@ export default async function AppointmentsPage({
                   {past.map((a) => (
                     <tr key={a.id}>
                       <td className="font-semibold text-ink">{fmtDateTime(a.slot.startsAt)}</td>
-                      <td>{a.slot.section.name}</td>
+                      <td>{sectionName(a.slot.section)}</td>
                       <td className="text-ink/60">{a.slot.room}</td>
                       <td className="text-ink/60">{a.student?.fullName ?? '—'}</td>
                       <td>

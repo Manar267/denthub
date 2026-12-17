@@ -41,32 +41,40 @@ async function main() {
   const cons = await prisma.section.create({
     data: {
       name: 'Conservative Dentistry & Endodontics',
+      nameAr: 'علاج الأسنان التحفظي وحشو العصب',
       code: 'CONS',
       description: 'Restorations, root canal treatment and preventive dental care.',
+      descriptionAr: 'حشو، علاج عصب، ووقاية من التسوس.',
       capacity: 12
     }
   });
   const surg = await prisma.section.create({
     data: {
       name: 'Oral & Maxillofacial Surgery',
+      nameAr: 'جراحة الفم والوجه والفكين',
       code: 'SURG',
       description: 'Extractions, impacted teeth and minor oral surgery.',
+      descriptionAr: 'خلع، ضروس مدفونة، وجراحات بسيطة للفم.',
       capacity: 8
     }
   });
   const orth = await prisma.section.create({
     data: {
       name: 'Orthodontics & Dentofacial Orthopedics',
+      nameAr: 'تقويم الأسنان',
       code: 'ORTH',
       description: 'Alignment, crowding and clear aligner treatment.',
+      descriptionAr: 'ترتيب الأسنان، الزحمة، والتقويم الشفاف.',
       capacity: 10
     }
   });
   const perio = await prisma.section.create({
     data: {
       name: 'Periodontics',
+      nameAr: 'علاج اللثة',
       code: 'PERIO',
       description: 'Gum health, scaling, and periodontal maintenance.',
+      descriptionAr: 'صحة اللثة، تنظيف الجير، ومتابعة اللثة.',
       capacity: 8
     }
   });

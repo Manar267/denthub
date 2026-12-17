@@ -3,7 +3,7 @@ import { requireRole } from '@/lib/auth';
 import { cancelSlotAction, createSlotAction } from '@/lib/actions/admin';
 import { Badge, Banner, Card, CardTitle, EmptyState, PageHeader, StatusBadge } from '@/components/ui';
 import ToothButton from '@/components/ToothButton';
-import { dayKey, fmtDayLong, fmtTime } from '@/lib/format';
+import { dayKey, fmtDayLong, fmtTime, sectionName } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,7 +60,7 @@ export default async function SlotsPage({
                       <div className="flex items-center gap-3">
                         <span className="w-[74px] text-[14px] font-bold text-ink">{fmtTime(s.startsAt)}</span>
                         <div>
-                          <p className="text-[12.5px] font-semibold text-ink">{s.section.name}</p>
+                          <p className="text-[12.5px] font-semibold text-ink">{sectionName(s.section)}</p>
                           <p className="text-[11px] text-ink/45">
                             {s.room} · {s.durationMin} min · {s.booked}/{s.capacity} booked
                           </p>

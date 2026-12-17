@@ -6,7 +6,7 @@ import { Badge, Card, CardTitle, EmptyState, PageHeader } from '@/components/ui'
 import Icon from '@/components/Icon';
 import { ToothIcon } from '@/components/ToothIcon';
 import ToothButton from '@/components/ToothButton';
-import { dayKey, fmtDate, fmtDayLong, fmtTime } from '@/lib/format';
+import { dayKey, fmtDate, fmtDayLong, fmtTime, sectionName } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -215,7 +215,7 @@ export default async function BookPage({
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-actionDeep/70">
-                    {slot.section.code} · {slot.section.name}
+                    {slot.section.code} · {sectionName(slot.section)}
                   </p>
                   <p className="mt-2 text-[26px] font-bold leading-tight tracking-[-0.02em] text-ink">
                     {fmtDayLong(slot.startsAt)}
