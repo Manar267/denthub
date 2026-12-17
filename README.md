@@ -202,14 +202,17 @@ The committed history is: `init`, `arabic_clinical_copy`, `arabic_notifications`
 
 ## Demo video
 
-The submitted demo is a three minute walkthrough of the three portals, recorded in Arabic and
-served by the app:
+The submitted demo is a three minute walkthrough of the three portals, recorded twice: in Arabic
+with Arabic lower thirds, and in English.
 
-https://denthub-navy.vercel.app/video/denthub-demo-ar.mp4
+| Cut | Length | URL |
+|---|---|---|
+| Arabic | 2:58 | https://denthub-navy.vercel.app/video/denthub-demo-ar.mp4 |
+| English | 2:52 | https://denthub-navy.vercel.app/video/denthub-demo-en.mp4 |
 
-The Arabic cut runs 2:58. The file is `public/video/denthub-demo-ar.mp4`, 1080p H.264 with AAC
-audio, served as `video/mp4` with byte range support so it streams and seeks in the browser. No
-sign-in is needed.
+Both files are 1080p H.264 with AAC audio, served as `video/mp4` with byte range support so they
+stream and seek in the browser. No sign-in is needed. They live in `public/video/` as
+`denthub-demo-ar.mp4` and `denthub-demo-en.mp4`.
 
 ## Clickable prototype
 
